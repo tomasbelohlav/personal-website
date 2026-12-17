@@ -70,6 +70,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid curre
 .guide .topics{font-weight:700;margin:17px auto 7px}
 footer{padding:21px 0 0;display:flex;flex-direction:column;align-items:center}
 .share{font-weight:700;font-size:14px}
+.restart{margin-top:8px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .share-url{width:100%;max-width:400px;padding:12px;border:1px solid var(--green);border-radius:5px;background:transparent;color:var(--green);font-size:14px}
 .trees{display:block;width:65px;height:44px;align-self:flex-end;margin:12px 18px 0 0}
 @media(min-width:620px){main{padding-top:30px;padding-left:28px;padding-right:28px}.step{min-height:250px;padding:22px 28px 20px}.number{font-size:52px}h2{font-size:24px}.video-wrap{width:min(100%,290px)}.landscape{height:89px}.landscape svg{height:82px}.house{width:270px}.gif-area{min-height:220px}}
@@ -90,6 +91,7 @@ footer{padding:21px 0 0;display:flex;flex-direction:column;align-items:center}
 <button class="plain share" id="share" type="button" hidden>Sdílet odkaz s postupem</button>
 <p class="status" id="share-status" aria-live="polite" hidden></p>
 <input class="share-url" id="share-url" aria-label="Odkaz s postupem" readonly hidden>
+<button class="plain restart" id="restart" type="button">Začít hledat znovu</button>
 <svg class="trees" viewBox="0 0 65 44" aria-hidden="true"><path fill="#aabc77" d="M19 6 8 21h5L3 33h6L0 43h38L29 33h6L25 21h5Z"/><path fill="#324830" d="M48 0 36 17h6L30 30h7L25 44h40L58 30h6L53 17h6Z"/></svg>
 </footer>
 <noscript>Pro spuštění dobrodružství povolte JavaScript.</noscript>
@@ -247,6 +249,13 @@ share.addEventListener('click',async()=>{
     if(err.name==='AbortError'){status.hidden=true;return;}
     shareUrl.value=url.href;shareUrl.hidden=false;shareUrl.focus();shareUrl.select();status.textContent='Zkopírujte tento odkaz a otevřete jej na druhém zařízení.';
   }
+});
+document.querySelector('#restart').addEventListener('click',()=>{
+  if(!window.confirm('Opravdu chcete začít hledat znovu? Dosavadní postup se na tomto zařízení smaže.'))return;
+  const url=new URL(location.href);
+  url.searchParams.set('reset','1');
+  url.hash='';
+  location.assign(url.href);
 });
 render();
 </script>
