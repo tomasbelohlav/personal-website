@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f4e9">
+<meta name="robots" content="noindex,nofollow">
+<title>Najděte vánoční poklad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f4e9;--green:#324830;--gold:#f2be65;--olive:#aabc77;--orange:#dd6b49;--teal:#496d70;--blue:#174d70}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--green);font-family:'Space Grotesk',Arial,sans-serif;font-size:16px;line-height:1.45}
+main{width:min(100%,660px);margin:auto;padding:16px 18px 48px;text-align:center}
+header{padding:0 6px}
+.compass{display:block;width:60px;height:60px;margin:0 auto 13px}
+h1{font-size:clamp(26px,5.8vw,42px);line-height:1.1;margin:0;font-weight:700;letter-spacing:-.025em}
+header p{max-width:510px;margin:20px auto 0;font-size:clamp(14px,3.8vw,18px)}
+.landscape{position:relative;height:77px;overflow:hidden;margin:13px 0 -7px}
+.landscape svg{height:70px;width:100%;position:absolute;bottom:0;left:0}
+.steps{position:relative;display:grid;gap:16px}
+.step{position:relative;display:flex;flex-direction:column;align-items:center;min-height:228px;border-radius:11px;padding:20px 16px 16px;scroll-margin-top:16px;overflow:hidden}
+.step[data-step="1"]{background:var(--teal);color:var(--paper)}
+.step[data-step="2"]{background:var(--gold)}
+.step[data-step="3"]{background:var(--olive)}
+.step[data-step="4"]{background:var(--orange)}
+.step.final{background:var(--blue);color:var(--paper)}
+.number{font-size:46px;font-weight:700;line-height:1.05;letter-spacing:-.04em;margin-bottom:12px}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.01em;margin:0;font-weight:700}
+.step.locked{justify-content:center;gap:31px}
+.step.locked .number{font-size:60px;margin:0}
+.lock-icon{width:37px;height:43px;display:block}
+.completed-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;flex:1;padding-top:10px;width:100%}
+.check{width:24px;height:24px}
+button,input{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.plain{border:0;background:transparent;color:inherit;padding:9px 10px;min-height:44px;font-size:14px}
+.form{width:min(100%,300px);margin:12px auto 0;display:grid;gap:9px}
+.form input{width:100%;border:0;border-bottom:1.5px solid var(--green);border-radius:0;background:transparent;color:var(--green);padding:8px 4px 10px;text-align:center;min-height:43px;font-size:16px}
+.form input::placeholder{color:var(--green);opacity:.95}
+.action{display:flex;align-items:center;justify-content:center;min-height:46px;background:var(--green);color:var(--paper);border:0;border-radius:5px;padding:11px 15px;font-weight:700;line-height:1.25;text-decoration:none}
+.action:hover{filter:brightness(.93)}
+.hint-button{margin-top:5px;font-weight:700;font-size:12px;padding:7px;min-height:44px}
+.hint,.status{font-size:14px;max-width:300px;margin:3px auto 0}
+.error{font-weight:700}
+.video-wrap{width:min(100%,240px);margin:23px auto 3px;aspect-ratio:9/16;position:relative;border-radius:6px;overflow:hidden;background:#233b37}
+.video-wrap button{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:var(--paper);padding:0}
+.video-wrap .poster{width:100%;height:100%;display:block}
+.video-wrap .play-icon{position:absolute;width:58px;height:58px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.video-wrap .video-label{position:absolute;bottom:10px;left:0;right:0;font-size:12px;text-align:center;color:var(--paper)}
+.video-wrap iframe{width:100%;height:100%;border:0;display:block}
+.video-wrap .video-placeholder{height:100%;display:grid;place-content:center;padding:18px;color:var(--paper);font-weight:700}
+.house{width:min(100%,245px);height:auto;margin:22px auto 10px;display:block}
+.house-note{font-weight:700;margin:5px auto 8px;max-width:320px}
+.collapse{margin-top:8px}
+.gif-area{margin:22px 0 16px;width:100%;min-height:145px;border-radius:5px;background:#e6eadd;color:var(--green);display:grid;place-content:center;overflow:hidden}
+.gif-area img{display:block;width:100%;height:auto}
+.gif-area strong{font-size:19px}
+.gif-area small{margin-top:4px;font-size:14px}
+.wallet{background:var(--gold);color:var(--green);width:100%;min-height:48px}
+.guide{color:var(--blue);margin:30px auto 0}
+.guide h2{font-size:clamp(38px,8vw,52px);line-height:1.05;margin-bottom:7px}
+.guide p{margin:7px 0 16px}
+.guide-art{width:100%;height:auto;display:block;border-radius:7px}
+.guide .topics{font-weight:700;margin:17px auto 7px}
+footer{padding:21px 0 0;display:flex;flex-direction:column;align-items:center}
+.share{font-weight:700;font-size:14px}
+.share-url{width:100%;max-width:400px;padding:12px;border:1px solid var(--green);border-radius:5px;background:transparent;color:var(--green);font-size:14px}
+.trees{display:block;width:65px;height:44px;align-self:flex-end;margin:12px 18px 0 0}
+@media(min-width:620px){main{padding-top:30px;padding-left:28px;padding-right:28px}.step{min-height:250px;padding:22px 28px 20px}.number{font-size:52px}h2{font-size:24px}.video-wrap{width:min(100%,290px)}.landscape{height:89px}.landscape svg{height:82px}.house{width:270px}.gif-area{min-height:220px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg class="compass" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#f2be65"/><path d="M50 8 59 43 92 50 59 58 50 92 41 58 8 50 41 43Z" fill="#324830"/><circle cx="50" cy="50" r="5" fill="#f6f4e9"/></svg>
+<h1>Najděte vánoční poklad</h1>
+<p>Čeká vás dobrodružná cesta. Když splníte všechny úkoly, dozvíte se, co na jejím konci čeká. Pusťte si první nápovědu.</p>
+</header>
+<div class="landscape" aria-hidden="true"><svg viewBox="0 0 364 70" preserveAspectRatio="xMidYMax meet"><path fill="#496d70" d="M0 70 28 31 61 70Z"/><path fill="#aabc77" d="M27 70 62 12 103 70Z"/><circle cx="335" cy="51" r="27" fill="#dd6b49"/><circle cx="308" cy="28" r="7" fill="#f2be65"/></svg></div>
+<section class="steps" aria-label="Kroky dobrodružství" id="steps"></section>
+<section class="guide" id="guide" hidden aria-labelledby="guide-title"></section>
+<footer>
+<button class="plain share" id="share" type="button" hidden>Sdílet odkaz s postupem</button>
+<p class="status" id="share-status" aria-live="polite" hidden></p>
+<input class="share-url" id="share-url" aria-label="Odkaz s postupem" readonly hidden>
+<svg class="trees" viewBox="0 0 65 44" aria-hidden="true"><path fill="#aabc77" d="M19 6 8 21h5L3 33h6L0 43h38L29 33h6L25 21h5Z"/><path fill="#324830" d="M48 0 36 17h6L30 30h7L25 44h40L58 30h6L53 17h6Z"/></svg>
+</footer>
+<noscript>Pro spuštění dobrodružství povolte JavaScript.</noscript>
+</main>
+<script>
+'use strict';
+// OBSAH: nahraďte ID videí, cestu ke GIFu a souboru .pkpass.
+const CONTENT = {
+  youtube: {1:'',2:''}, 
+  gif: '',
+  wallet: '',
+};
+// Hashované, normalizované kódy. Hra je statická, není to bezpečnostní zámek.
+const CODE_HASHES = {
+  2: 'bbfabb919500db14a7493073a44a820e20f5415fef44525516eae1ce18361ada',
+  3: 'e48cc79c18f2a0a8dcf4747ae1be2072fd30bd3c2c245a6a3ae434238bb09123',
+  4: 'ffeba247b008aa227f8bae3cd82b7736ded6349e634d280fe7838b2979be815e'
+};
+const TITLES = {1:'První nápověda',2:'Druhá nápověda',3:'Další nápověda',4:'Indicie'};
+const HINTS = {2:'Kód zazní v první videonápovědě.',3:'Kód hledejte ve druhé videonápovědě.',4:'Indicie je tajenka křížovky v pokladu.'};
+const SAVE_KEY = 'vanocni-poklad:index2:v1';
+const TOKENS = ['','m7w4','r9k2','t5n8'];
+const steps = document.querySelector('#steps');
+const guide = document.querySelector('#guide');
+const share = document.querySelector('#share');
+const status = document.querySelector('#share-status');
+const shareUrl = document.querySelector('#share-url');
+const expanded = new Set();
+const revealedHints = new Set();
+const failed = new Set();
+
+function readSaved(){
+  try {const n=Number(localStorage.getItem(SAVE_KEY));return Number.isInteger(n)&&n>=0&&n<=3?n:0;} catch{return 0;}
+}
+function readUrl(){
+  const token=new URLSearchParams(location.hash.slice(1)).get('p');
+  return Math.max(0,TOKENS.indexOf(token));
+}
+let progress;
+const params=new URLSearchParams(location.search);
+if(params.get('reset')==='1'){
+  try{localStorage.removeItem(SAVE_KEY)}catch{}
+  params.delete('reset');
+  history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));
+  progress=0;
+}else{progress=Math.max(readSaved(),readUrl());}
+function save(){try{localStorage.setItem(SAVE_KEY,String(progress));}catch{}}
+save();
+function normalize(value){return value.trim().normalize('NFC').toLocaleLowerCase('cs');}
+async function hash(value){
+  const bytes=new TextEncoder().encode(normalize(value));
+  const result=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(result),b=>b.toString(16).padStart(2,'0')).join('');
+}
+const lockIcon='<svg class="lock-icon" viewBox="0 0 36 42" aria-hidden="true"><path d="M8 18V12a10 10 0 0 1 20 0v6" stroke="currentColor" stroke-width="4" fill="none"/><rect x="3" y="17" width="30" height="23" rx="5" fill="currentColor"/><circle cx="18" cy="28" r="2.6" fill="#f6f4e9"/></svg>';
+const checkIcon='<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 6 6 10-12" stroke="currentColor" fill="none" stroke-width="3"/></svg>';
+const poster='<svg class="poster" viewBox="0 0 180 320" aria-hidden="true"><path fill="#233b37" d="M0 0h180v320H0z"/><circle cx="130" cy="87" r="38" fill="#f2be65"/><path fill="#617e69" d="M0 255 65 119 111 214 149 155 180 237v83H0Z"/><path fill="#aabc77" d="M6 292 100 179 173 303Z"/></svg>';
+const playIcon='<svg class="play-icon" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#f6f4e9"/><path d="M23 17 43 30 23 43Z" fill="#324830"/></svg>';
+const house='<svg class="house" viewBox="0 0 200 190" role="img" aria-label="Dům se dvěma patry a křížkem na půdě"><path fill="#324830" d="M0 67 100 0 200 67h-24v121H24V67Z"/><path d="M24 128h152" stroke="#aabc77" stroke-width="2"/><g fill="#f6f4e9"><rect x="51" y="79" width="25" height="29" rx="1"/><rect x="124" y="79" width="25" height="29" rx="1"/><rect x="51" y="140" width="25" height="29" rx="1"/><rect x="124" y="140" width="25" height="29" rx="1"/></g><rect x="90" y="146" width="20" height="42" rx="1" fill="#879d62"/><path d="m89 34 22 22m0-22L89 56" stroke="#dd6b49" stroke-width="6"/></svg>';
+const guideArt='<svg class="guide-art" viewBox="0 0 364 158" aria-hidden="true"><path fill="#70a7a9" d="M0 0h364v158H0z"/><circle cx="305" cy="37" r="23" fill="#dd6b49"/><path fill="#aabc77" d="M0 115 65 63 120 87 182 43 260 125 364 95v63H0z"/><g fill="#f6f4e9"><rect x="35" y="96" width="30" height="38"/><rect x="74" y="96" width="30" height="38"/><rect x="113" y="96" width="30" height="38"/></g><g fill="#174d70"><rect x="45" y="112" width="9" height="22"/><rect x="84" y="112" width="9" height="22"/><rect x="123" y="112" width="9" height="22"/></g></svg>';
+function videoMarkup(n){
+  return '<div class="video-wrap" id="video-'+n+'"><button type="button" data-play="'+n+'" aria-label="Přehrát videonápovědu">'+poster+playIcon+'<span class="video-label">YouTube · 9:16</span></button></div>';
+}
+function codeMarkup(n){
+  const label=n===4?'Zadejte indicii':'Zadejte kód';
+  return '<form class="form" data-form="'+n+'"><input aria-label="'+label+'" name="code" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="'+label+'" required><button class="action" type="submit">Odemknout</button></form><p class="status error" id="error-'+n+'" role="alert"'+(failed.has(n)?'':' hidden')+'>To ještě není správně. Zkuste to znovu.</p><button class="plain hint-button" type="button" data-hint="'+n+'" aria-expanded="'+revealedHints.has(n)+'">Kde najdu '+(n===4?'indicii':'kód')+'?</button><p class="hint" id="hint-'+n+'"'+(revealedHints.has(n)?'':' hidden')+'>'+HINTS[n]+'</p>';
+}
+function render(){
+  const activeVideos=new Map();
+  steps.querySelectorAll('.video-wrap').forEach(el=>{
+    if(el.querySelector('iframe')||el.querySelector('.video-placeholder'))activeVideos.set(el.id,el);
+  });
+  let html='';
+  for(let n=1;n<=4;n++){
+    const isLocked=n>progress+2;
+    const available=n===progress+2;
+    const final=n===4&&progress===3;
+    const past=n<progress+1;
+    const shown=!past||expanded.has(n);
+    const title=final?'Poklad nalezen':TITLES[n];
+    html+='<article class="step'+(isLocked?' locked':'')+(final?' final':'')+'" id="step-'+n+'" data-step="'+n+'" aria-label="Krok '+n+(isLocked?', zamčeno':'')+'"><div class="number" aria-hidden="true">'+n+'.</div>';
+    if(isLocked){html+=lockIcon+'</article>';continue;}
+    html+='<h2>'+title+'</h2>';
+    if(available){html+=codeMarkup(n);}
+    else if(final){
+      html+='<div class="gif-area" id="gif-area"><strong>GIF rodičů</strong><small>Bude doplněn</small></div><button type="button" class="action wallet" id="wallet">Stáhnout letenky do Peněženky</button><p class="status" id="wallet-status" hidden aria-live="polite"></p>';
+    }
+    else if(!shown){
+      html+='<div class="completed-content">'+checkIcon+'<button type="button" class="plain" data-expand="'+n+'" aria-expanded="false">Zobrazit znovu</button></div>';
+    }
+    else {
+      html+=n<=2?videoMarkup(n):house+'<p class="house-note">Další nápovědu najdete nahoře.</p>';
+      if(past)html+='<button type="button" class="plain collapse" data-expand="'+n+'" aria-expanded="true">Sbalit nápovědu</button>';
+    }
+    html+='</article>';
+  }
+  steps.innerHTML=html;
+  for(const [id,el] of activeVideos){const replacement=document.getElementById(id);if(replacement)replacement.replaceWith(el);}
+  guide.hidden=progress!==3;
+  if(progress===3){
+    guide.innerHTML='<h2 id="guide-title">Skiathos</h2><p>Váš průvodce ostrovem</p>'+guideArt+'<p class="topics">Historie · Místa · Moře · Jídlo</p><p>Mapa ostrova a fotografie</p><p class="status">Průvodce připravujeme.</p>';
+    if(CONTENT.gif){const img=document.createElement('img');img.src=CONTENT.gif;img.alt='Rodiče na výpravě';document.querySelector('#gif-area').replaceChildren(img);}
+  }else{guide.replaceChildren();}
+  share.hidden=progress===0;
+}
+steps.addEventListener('submit',async e=>{
+  const form=e.target.closest('[data-form]');if(!form)return;
+  e.preventDefault();
+  const n=Number(form.dataset.form);
+  if(n!==progress+2)return;
+  const input=form.elements.code;
+  const button=form.querySelector('button');
+  button.disabled=true;
+  let correct=false;
+  try{correct=await hash(input.value)===CODE_HASHES[n];}
+  catch{document.querySelector('#error-'+n).textContent='Ověření není k dispozici. Otevřete stránku přes HTTPS.';document.querySelector('#error-'+n).hidden=false;button.disabled=false;return;}
+  if(n!==progress+2)return;
+  if(!correct){failed.add(n);document.querySelector('#error-'+n).hidden=false;input.setAttribute('aria-invalid','true');button.disabled=false;input.focus();input.select();return;}
+  failed.delete(n);revealedHints.delete(n);expanded.clear();progress=n-1;save();render();
+  document.querySelector('#step-'+n).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+});
+steps.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.hint){
+    const n=Number(b.dataset.hint);if(revealedHints.has(n))revealedHints.delete(n);else revealedHints.add(n);
+    const open=revealedHints.has(n);document.querySelector('#hint-'+n).hidden=!open;b.setAttribute('aria-expanded',String(open));
+  }
+  if(b.dataset.expand){
+    const n=Number(b.dataset.expand);if(expanded.has(n))expanded.delete(n);else expanded.add(n);render();
+    document.querySelector('#step-'+n+' [data-expand]')?.focus({preventScroll:true});
+  }
+  if(b.dataset.play){
+    const n=Number(b.dataset.play),wrap=b.closest('.video-wrap'),id=CONTENT.youtube[n];
+    if(id&&/^[\w-]{11}$/.test(id)){
+      const iframe=document.createElement('iframe');
+      iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+      iframe.title=TITLES[n];iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;
+      wrap.replaceChildren(iframe);
+    }else{
+      const message=document.createElement('div');message.className='video-placeholder';message.textContent='Videonápověda bude doplněna.';wrap.replaceChildren(message);
+    }
+  }
+  if(b.id==='wallet'){
+    if(CONTENT.wallet){const a=document.createElement('a');a.href=CONTENT.wallet;document.body.append(a);a.click();a.remove();}
+    else{const msg=document.querySelector('#wallet-status');msg.textContent='Letenky do Peněženky budou doplněny.';msg.hidden=false;}
+  }
+});
+share.addEventListener('click',async()=>{
+  const url=new URL(location.href);url.searchParams.delete('reset');url.hash='p='+TOKENS[progress];
+  shareUrl.hidden=true;status.hidden=false;
+  try{
+    if(navigator.share){await navigator.share({title:'Vánoční poklad',url:url.href});status.textContent='Odkaz obsahuje váš aktuální postup.';return;}
+    await navigator.clipboard.writeText(url.href);status.textContent='Odkaz s postupem byl zkopírován.';
+  }catch(err){
+    if(err.name==='AbortError'){status.hidden=true;return;}
+    shareUrl.value=url.href;shareUrl.hidden=false;shareUrl.focus();shareUrl.select();status.textContent='Zkopírujte tento odkaz a otevřete jej na druhém zařízení.';
+  }
+});
+render();
+</script>
+</body>
+</html>
