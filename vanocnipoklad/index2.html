@@ -62,14 +62,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid curre
 .house-note{font-weight:700;margin:5px auto 8px;max-width:320px}
 .collapse{margin-top:8px}
 .gif-area{margin:22px 0 16px;width:100%;min-height:145px;border-radius:5px;background:#e6eadd;color:var(--green);display:grid;place-content:center;overflow:hidden}
-.gif-area img{display:block;width:100%;height:auto}
+.gif-area img,.gif-area video{display:block;width:100%;height:auto}.gif-area:has(video){min-height:0;display:block;aspect-ratio:9/5}
 .gif-area strong{font-size:19px}
 .gif-area small{margin-top:4px;font-size:14px}
 .wallet{background:var(--gold);color:var(--green);width:min(78%,280px);min-height:48px;margin-inline:auto;padding:12px 18px;text-align:center}
 .guide{color:var(--blue);margin:30px auto 0}
 .guide h2{font-size:clamp(38px,8vw,52px);line-height:1.05;margin-bottom:7px}
 .guide p{margin:7px 0 16px}
-.guide-art{width:100%;height:auto;display:block;border-radius:7px}
+.guide-art{width:100%;height:auto;display:block;border-radius:7px;aspect-ratio:1920/1000;object-fit:cover}
+.guide-photo{display:block;position:relative;margin:30px auto 0}
+.guide-plane{position:absolute;right:9px;top:-29px;width:42px;height:42px;transform:rotate(12deg);pointer-events:none}
+.guide-photo:hover .guide-art{filter:brightness(.96)}
 .guide .topics{font-weight:700;margin:17px auto 7px}
 .guide-link{margin:16px auto 0;width:min(70%,245px);padding:12px 20px;text-align:center}
 footer{padding:21px 0 0;display:flex;flex-direction:column;align-items:center}
@@ -105,9 +108,15 @@ footer{padding:21px 0 0;display:flex;flex-direction:column;align-items:center}
 // OBSAH: nahraďte ID videí, cestu ke GIFu a souboru .pkpass.
 const CONTENT = {
   youtube: {1:'',2:''}, 
-  gif: '',
+  gif: './Skiathos-rodinne-dobrodruzstvi.mp4',
   wallet: '',
 };
+// Download the small silent animation while the family solves the earlier clues.
+const gifPreload=CONTENT.gif ? fetch(CONTENT.gif,{cache:'force-cache'}).then(response=>{
+  if(!response.ok)throw new Error('Animation unavailable');
+  return response.blob();
+}).then(blob=>URL.createObjectURL(blob)).catch(()=>CONTENT.gif) : Promise.resolve('');
+
 // Hashované, normalizované kódy. Hra je statická, není to bezpečnostní zámek.
 const CODE_HASHES = {
   2: 'bbfabb919500db14a7493073a44a820e20f5415fef44525516eae1ce18361ada',
@@ -155,7 +164,7 @@ const checkIcon='<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path
 const poster='<svg class="poster" viewBox="0 0 180 320" aria-hidden="true"><path fill="#233b37" d="M0 0h180v320H0z"/><circle cx="130" cy="87" r="38" fill="#f2be65"/><path fill="#617e69" d="M0 255 65 119 111 214 149 155 180 237v83H0Z"/><path fill="#aabc77" d="M6 292 100 179 173 303Z"/></svg>';
 const playIcon='<svg class="play-icon" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#f6f4e9"/><path d="M23 17 43 30 23 43Z" fill="#324830"/></svg>';
 const house='<svg class="house" viewBox="0 0 200 190" role="img" aria-label="Dům se dvěma patry a křížkem na půdě"><path fill="#324830" d="M0 67 100 0 200 67h-24v121H24V67Z"/><path d="M24 128h152" stroke="#aabc77" stroke-width="2"/><g fill="#f6f4e9"><rect x="51" y="79" width="25" height="29" rx="1"/><rect x="124" y="79" width="25" height="29" rx="1"/><rect x="51" y="140" width="25" height="29" rx="1"/><rect x="124" y="140" width="25" height="29" rx="1"/></g><rect x="90" y="146" width="20" height="42" rx="1" fill="#879d62"/><path d="m89 34 22 22m0-22L89 56" stroke="#dd6b49" stroke-width="6"/></svg>';
-const guideArt='<svg class="guide-art" viewBox="0 0 364 158" aria-hidden="true"><path fill="#70a7a9" d="M0 0h364v158H0z"/><circle cx="305" cy="37" r="23" fill="#dd6b49"/><path fill="#aabc77" d="M0 115 65 63 120 87 182 43 260 125 364 95v63H0z"/><g fill="#f6f4e9"><rect x="35" y="96" width="30" height="38"/><rect x="74" y="96" width="30" height="38"/><rect x="113" y="96" width="30" height="38"/></g><g fill="#174d70"><rect x="45" y="112" width="9" height="22"/><rect x="84" y="112" width="9" height="22"/><rect x="123" y="112" width="9" height="22"/></g></svg>';
+const guideArt='<a class="guide-photo" href="./pruvodce.html" target="_blank" rel="noopener" aria-label="Přečíst průvodce Skiathosem"><svg class="guide-plane" viewBox="0 0 48 48" aria-hidden="true"><path fill="#174d70" d="M43 7c2 2 0 5-2 7L30 25l5 13-4 4-9-11-7 6 1 5-3 3-5-8-8-5 3-3 5 1 6-7L3 14l4-4 13 5L31 4c3-3 8-2 12 3z"/><path fill="#f2be65" d="M32 6c3-2 6-1 8 1l-5 5-4-4z"/></svg><img class="guide-art" src="https://www.discovergreece.com/sites/default/files/styles/sc_1920x1000/public/2021-11/bourtzi_skiathos.jpg" alt="Město Skiathos, přístav a poloostrov Bourtzi"></a>';
 function videoMarkup(n){
   return '<div class="video-wrap" id="video-'+n+'"><button type="button" data-play="'+n+'" aria-label="Přehrát videonápovědu">'+poster+playIcon+'<span class="video-label">YouTube · 9:16</span></button></div>';
 }
@@ -197,7 +206,13 @@ function render(){
   guide.hidden=progress!==3;
   if(progress===3){
     guide.innerHTML='<h2 id="guide-title">Jedeme na Skiathos!</h2><p>Pro celé dobrodružství máme spoustu možností. Tak se podívejte do průvodce celým ostrovem.</p>'+guideArt+'<a class="action guide-link" href="./pruvodce.html" target="_blank" rel="noopener">Přečíst průvodce</a>';
-    if(CONTENT.gif){const img=document.createElement('img');img.src=CONTENT.gif;img.alt='Rodiče na výpravě';document.querySelector('#gif-area').replaceChildren(img);}
+    if(CONTENT.gif){
+      const area=document.querySelector('#gif-area');
+      const video=document.createElement('video');video.muted=true;video.defaultMuted=true;video.playsInline=true;video.autoplay=true;video.loop=true;video.preload='auto';video.setAttribute('aria-label','Rodinné dobrodružství na Skiathosu');
+      video.addEventListener('click',()=>{if(video.paused)video.play().catch(()=>{video.controls=true;});});
+      area.replaceChildren(video);
+      gifPreload.then(src=>{if(!video.isConnected)return;video.src=src;video.play().catch(()=>{video.controls=true;});});
+    }
   }else{guide.replaceChildren();}
   share.hidden=progress===0;
 }
