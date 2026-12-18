@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f4e9">
+<meta name="robots" content="noindex,nofollow">
+<title>Skiathos — náš rodinný průvodce</title>
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--paper:#f6f4e9;--ink:#174d70;--green:#324830;--olive:#aabc77;--gold:#f2be65;--orange:#dd6b49;--sea:#70a7a9;--soft:#e6eadb;--line:#c8cebd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:var(--paper);color:var(--green);font:400 17px/1.58 'Space Grotesk',Arial,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.04;letter-spacing:-.04em}
+h2{font-size:clamp(38px,7vw,72px);color:var(--ink);font-weight:700;max-width:780px}
+h3{font-size:clamp(24px,4vw,36px);color:var(--ink);font-weight:700}
+p+p{margin-top:14px}
+img{display:block;width:100%;height:auto;object-fit:cover}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:min(100% - 36px,1060px);margin-inline:auto}
+.narrow{max-width:700px}
+.block{padding:clamp(54px,8vw,95px) 0}
+.lead{font-size:clamp(18px,3vw,23px);line-height:1.48;max-width:720px;margin-top:18px}
+.kicker{font-size:14px;font-weight:700}
+.credit{font-size:11px;line-height:1.4;opacity:.76;display:block;padding:6px 0}
+.credit a{text-decoration:none}
+.credit a:hover{text-decoration:underline}
+.photo{background:#d6e0d4;overflow:hidden;position:relative}
+.photo img{height:100%;min-height:110px}
+.photo.failed{display:grid;place-items:center;min-height:150px;padding:20px}
+.photo.failed img{display:none}
+.photo.failed:after{content:'Fotografie se nepodařila načíst';font-size:14px;text-align:center}
+.masthead{display:flex;align-items:center;justify-content:space-between;padding:15px 0;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--green)}
+.brand svg{width:37px;height:37px;flex-shrink:0}
+.masthead a{font-size:13px;font-weight:700;text-decoration:none}
+.hero{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.hero .hero-img{height:clamp(300px,54vw,590px);width:100%;object-position:center 55%;display:block}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 15%,rgba(13,40,52,.16) 35%,rgba(13,40,52,.85) 100%)}
+.hero-text{position:absolute;left:0;right:0;bottom:0;padding:24px 0 34px}
+.hero h1{font-size:clamp(76px,15vw,184px);letter-spacing:-.075em;line-height:.9;color:var(--paper)}
+.hero h1 span{display:block;font-size:clamp(22px,4vw,37px);letter-spacing:-.035em;margin-top:12px;line-height:1.17}
+.hero .credit{position:absolute;right:12px;top:8px;color:white;text-shadow:0 1px 3px black}
+.intro{padding:29px 0 32px;position:relative}
+.intro p{font-size:clamp(20px,3.8vw,31px);line-height:1.35;max-width:780px}
+.intro strong{color:var(--ink)}
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding-top:24px}
+.jump a{display:inline-flex;align-items:center;min-height:40px;padding:7px 13px;border:1px solid var(--line);border-radius:100px;font-size:14px;text-decoration:none;font-weight:600}
+.jump a:hover{background:var(--gold);border-color:var(--gold)}
+.facts{background:var(--gold);padding:30px 0 36px;position:relative}
+.facts h2{color:var(--green);font-size:clamp(30px,5vw,47px)}
+.fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:20px}
+.fact{border-top:1px solid #32483055;padding:17px 6px 17px 0;min-width:0}
+.fact b{font-size:clamp(37px,7vw,64px);line-height:1;letter-spacing:-.045em;display:block;font-weight:700}
+.fact span{display:block;font-size:14px;margin-top:8px}
+.fact-note{font-size:13px;max-width:650px;margin-top:8px}
+.sunmark{height:65px;display:flex;justify-content:flex-end;align-items:center;margin-top:-3px}
+.sunmark svg{width:112px;height:66px}
+.journey-intro{padding-bottom:22px}
+.journey{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+.journey-map-wrap{position:sticky;top:8px;z-index:5;overflow:hidden;border-radius:12px;background:#dce7dc;box-shadow:0 6px 20px #32483019}
+.map{height:clamp(250px,46vw,470px);background:#d6e1d7;isolation:isolate}
+.map-fallback{height:100%;display:grid;place-items:center;text-align:center;padding:30px;color:var(--green);font-weight:700}
+.map-caption{background:var(--ink);color:var(--paper);padding:14px 16px;display:flex;align-items:center;gap:11px}
+.map-caption strong{flex:1;font-size:16px;line-height:1.3}
+.map-caption button{background:transparent;color:inherit;border:1px solid #ffffff65;border-radius:50%;width:40px;height:40px;font-size:21px}
+.story{display:grid;gap:12px;padding-bottom:15px}
+.scene{min-height:180px;padding:24px 18px;background:var(--soft);border-radius:10px;display:flex;flex-direction:column;justify-content:center;transition:background .3s ease}
+.scene.active{background:var(--gold)}
+.scene h3{font-size:clamp(23px,4vw,31px);color:var(--green)}
+.scene p{font-size:16px;margin-top:8px}
+.scene .scene-icon{font-size:27px;margin-bottom:12px;line-height:1}
+.map-pin{border:0!important;background:none!important}
+.map-pin span{width:30px;height:30px;display:grid;place-items:center;background:var(--ink);border:2px solid white;border-radius:50%;color:white;font-size:15px;font-weight:700;box-shadow:0 2px 6px #0003}
+.map-pin.beach span{background:#174d70}.map-pin.sight span{background:#324830}.map-pin.trip span{background:#dd6b49}
+.map-travel{font-size:25px;line-height:1;filter:drop-shadow(0 1px 2px white);white-space:nowrap}
+.map-note{font-size:13px;margin-top:10px}
+.history{background:#e5e9d8}
+.feature-grid{display:grid;gap:28px;align-items:center;margin-top:30px}
+.feature-grid .photo{aspect-ratio:4/3}
+.feature-grid p{margin-top:12px}
+.island-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.island-list div{border-top:1px solid var(--line);padding:12px 0}
+.island-list b{display:block;font-size:19px;color:var(--green)}
+.island-list span{font-size:14px}
+.timeline{list-style:none;padding:0;position:relative;margin:25px 0 0}
+.timeline li{position:relative;padding:0 0 23px 24px;border-left:2px solid var(--olive);margin-left:7px}
+.timeline li::before{content:'';position:absolute;top:6px;left:-7px;width:12px;height:12px;background:var(--orange);border-radius:50%}
+.timeline li:last-child{padding-bottom:0;border-left-color:transparent}
+.timeline b{font-size:18px;color:var(--ink);display:block}
+.timeline span{font-size:16px}
+.pull{margin-top:30px;padding:24px 22px;background:var(--ink);color:var(--paper);border-radius:10px;display:grid;gap:10px}
+.pull strong{font-size:clamp(24px,4vw,38px);line-height:1.12;letter-spacing:-.03em}
+.pull p{font-size:16px}
+.cards{display:grid;gap:27px;margin-top:28px}
+.place-card .photo{aspect-ratio:4/3;border-radius:7px}
+.place-card h3{font-size:clamp(25px,4vw,33px);margin-top:9px}
+.place-card p{margin-top:9px;font-size:16px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}
+.meta span{font-weight:600;font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:100px}
+.place-card a.maplink{display:inline-block;margin-top:13px;color:var(--ink);font-size:14px;font-weight:700}
+.wide-feature .photo{aspect-ratio:16/10}
+.wide-feature{margin-top:28px}
+.wide-feature h3{margin-top:12px}
+.wide-feature p{margin-top:10px;max-width:730px}
+.note-box{background:var(--gold);padding:24px;border-radius:9px;margin-top:25px}
+.note-box h3{color:var(--green)}
+.note-box p{font-size:16px;margin-top:10px}
+.town{background:#e1e9e4}
+.food{background:var(--paper)}
+.food-grid{display:grid;gap:18px;margin-top:30px}
+.food-grid .photo{aspect-ratio:4/3;border-radius:8px}
+.food-grid h3{font-size:26px;margin-top:8px}
+.food-grid p{font-size:16px;margin-top:8px}
+.dishes{display:grid;gap:0;margin-top:22px}
+.dish{border-top:1px solid var(--line);padding:13px 0;display:grid;gap:3px}
+.dish b{font-size:18px;color:var(--ink)}
+.dish span{font-size:15px}
+.grandpa{margin-top:35px;background:var(--gold);padding:clamp(22px,4vw,40px);border-radius:12px;color:var(--green)}
+.grandpa h2{color:var(--green);font-size:clamp(35px,6vw,57px)}
+.grandpa .dishes .dish{border-color:#32483055}
+.grandpa .dish b{color:var(--green)}
+.phrase{background:var(--paper);padding:17px;border-radius:7px;margin-top:18px}
+.phrase strong{font-size:19px;display:block}
+.phrase small{display:block;margin-top:5px;font-size:15px}
+.boat{background:var(--ink);color:var(--paper)}
+.boat h2,.boat h3{color:var(--paper)}
+.boat .lead{color:var(--paper)}
+.boat .photo{border-radius:8px}
+.halfphotos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.halfphotos .photo{aspect-ratio:4/3}
+.trip-list{list-style:none;margin:23px 0 0;padding:0}
+.trip-list li{padding:10px 0;border-top:1px solid #ffffff40;display:flex;gap:12px}
+.trip-list b{width:76px;flex-shrink:0;font-size:14px;color:var(--gold)}
+.trip-list span{font-size:16px}
+.trip-alternative{margin-top:28px;border-top:1px solid #ffffff55;padding-top:23px}
+.trip-alternative p{margin-top:9px}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 12px}
+.filters button{border:1px solid var(--green);background:transparent;color:var(--green);border-radius:60px;padding:8px 13px;font-size:14px;font-weight:700}
+.filters button[aria-pressed=true]{background:var(--green);color:var(--paper)}
+.explore-map{height:clamp(320px,50vw,540px);border-radius:10px}
+.pin-list{display:grid;gap:5px;margin-top:15px}
+.pin-list button{display:flex;gap:10px;align-items:center;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 2px;color:var(--green);font-size:16px}
+.pin-list button:hover{color:var(--ink)}
+.pin-list button span:last-child{margin-left:auto;font-size:13px}
+.leaflet-popup-content{font-family:'Space Grotesk',Arial,sans-serif;line-height:1.4}
+.leaflet-popup-content img{width:190px;height:115px;object-fit:cover;border-radius:5px}
+.leaflet-popup-content strong{display:block;font-size:17px;margin:7px 0}
+.leaflet-popup-content p{margin:5px 0}
+.outro{background:var(--green);color:var(--paper);text-align:center}
+.outro h2{color:var(--paper);margin-inline:auto}
+.outro .lead{margin-inline:auto}
+.movie{position:relative;aspect-ratio:16/9;width:100%;margin:28px auto 0;background:#142e23;overflow:hidden;border-radius:10px;max-width:900px}
+.movie button{position:absolute;inset:0;width:100%;background:transparent;border:0;color:white}
+.movie button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
+.movie button .play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);border-radius:50%;width:74px;height:74px;display:grid;place-items:center;background:var(--paper);color:var(--green);font-size:27px}
+.movie iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.movie-link{font-size:13px;display:inline-block;margin-top:14px}
+.last-line{font-size:clamp(26px,5vw,46px);line-height:1.2;font-weight:700;letter-spacing:-.035em;margin:40px auto 0;max-width:700px}
+.footer{padding:28px 0 45px;font-size:13px}
+.footer summary{font-weight:700;cursor:pointer}
+.footer ul{padding-left:20px;margin-top:10px}
+.footer li{margin:6px 0}
+.footer .footer-top{display:flex;justify-content:space-between;margin-bottom:22px;gap:10px}
+@media(min-width:700px){
+ .wrap{width:min(100% - 64px,1060px)}.fact-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px}
+ .journey{grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:24px}.journey-map-wrap{top:22px}
+ .scene{min-height:220px}.feature-grid{grid-template-columns:1fr 1fr;gap:37px}
+ .cards,.food-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:23px;row-gap:32px}
+ .wide-feature .photo{aspect-ratio:2/1}.island-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .dishes{grid-template-columns:1fr 1fr;column-gap:25px}.pin-list{grid-template-columns:1fr 1fr}
+}
+@media(max-width:699px){.journey-map-wrap{top:5px}.scene{min-height:210px}.journey-map-wrap .map{height:clamp(200px,37vh,320px)}.hero .credit{font-size:10px}.hero h1{font-size:clamp(66px,17vw,116px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap masthead">
+ <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#f2be65"/><path d="M50 8 59 43 92 50 59 58 50 92 41 58 8 50 41 43Z" fill="#324830"/><circle cx="50" cy="50" r="5" fill="#f6f4e9"/></svg>Vánoční poklad</div>
+ <a href="#mapa">Mapa ostrova ↗</a>
+</header>
+<main id="pruvodce">
+<section class="hero">
+ <img class="hero-img" src="https://www.discovergreece.com/sites/default/files/styles/sc_1920x1000/public/2021-11/bourtzi_skiathos.jpg" alt="Město Skiathos, přístav a poloostrov Bourtzi" fetchpriority="high">
+ <div class="hero-shade"></div>
+ <span class="credit"><a href="https://www.discovergreece.com/thessaly-sporades/skiathos">Foto: Discover Greece</a></span>
+ <div class="hero-text"><div class="wrap"><h1>Skiathos<span>Zelené srdce Egejského moře</span></h1></div></div>
+</section>
+<section class="wrap intro">
+ <p>Malý řecký ostrov, na kterém se borovicové lesy potkávají s tyrkysovým mořem, bílé uličky vedou do přístavu a každý den můžeme objevit novou pláž. <strong>A letos ho objevíme společně.</strong></p>
+ <nav class="jump" aria-label="Obsah průvodce"><a href="#cesta">Naše cesta</a><a href="#historie">Příběh ostrova</a><a href="#plaze">Pláže</a><a href="#vylety">Výlety</a><a href="#jidlo">Jídlo</a><a href="#skopelos">Za obzor</a></nav>
+</section>
+<section class="facts">
+ <div class="wrap"><h2>Naše dobrodružství v číslech</h2>
+  <div class="fact-grid">
+   <div class="fact"><b>1 420 km</b><span>Vzdušnou čarou z Prahy</span></div>
+   <div class="fact"><b>2 h 15 min</b><span>Orientační délka přímého letu</span></div>
+   <div class="fact"><b>48 km²</b><span>Rozloha malého ostrova</span></div>
+   <div class="fact"><b>60+</b><span>Pláží k objevování</span></div>
+   <div class="fact"><b>28 °C</b><span>Orientační denní maximum v červnu</span></div>
+   <div class="fact"><b>23 °C</b><span>Průměrná červnová teplota moře</span></div>
+  </div>
+  <p class="fact-note">V červnu už bývá teplo a moře se příjemně prohřívá. Uvedené hodnoty jsou orientační klimatické průměry, nikoli předpověď.</p>
+ </div>
+</section>
+<section class="wrap block" id="cesta">
+ <div class="journey-intro"><h2>Z Prahy až k moři</h2><p class="lead">Připravte se na změnu souřadnic. Následujte naši cestu na mapě.</p></div>
+ <div class="journey" id="journey">
+  <div class="journey-map-wrap">
+   <div id="journey-map" class="map" aria-label="Animovaná mapa cesty"><div class="map-fallback">Praha → Řecko → Skiathos → naše výlety</div></div>
+   <div class="map-caption"><button type="button" id="prev-scene" aria-label="Předchozí scéna">‹</button><strong id="scene-caption" aria-live="polite">Praha · Václav Havel Airport</strong><button type="button" id="next-scene" aria-label="Další scéna">›</button></div>
+  </div>
+  <div class="story" id="story">
+   <article class="scene active" data-scene="0"><div class="scene-icon" aria-hidden="true">✈</div><h3>Vzhůru za dobrodružstvím!</h3><p>Z Prahy zamíříme na jih, přes Evropu až k Egejskému moři.</p></article>
+   <article class="scene" data-scene="1"><div class="scene-icon" aria-hidden="true">☀</div><h3>Vítejte ve Sporadách</h3><p>Mezi řeckou pevninou a ostrovem Skopelos leží naše zelené útočiště.</p></article>
+   <article class="scene" data-scene="2"><div class="scene-icon" aria-hidden="true">✈</div><h3>Přistáváme na Skiathosu</h3><p>Malé letiště přímo u moře, jen kousek od města.</p></article>
+   <article class="scene" data-scene="3"><div class="scene-icon" aria-hidden="true">🚗</div><h3>Vyzvedneme auto</h3><p>Na letišti si převezmeme klíčky. Ostrov budeme objevovat svým tempem.</p></article>
+   <article class="scene" data-scene="4"><div class="scene-icon" aria-hidden="true">⌂</div><h3>Náš domov na ostrově</h3><p>Ubytujeme se ve městě Skiathos. Přístav, uličky a taverny budeme mít po ruce.</p></article>
+   <article class="scene" data-scene="5"><div class="scene-icon" aria-hidden="true">☀</div><h3>Každý den nové místo</h3><p>Na jihu písečné pláže, na severu skalnaté zátoky. A za obzorem další ostrovy.</p></article>
+  </div>
+ </div>
+ <p class="map-note">Trasy jsou ilustrační; přesnou polohu apartmánu doplníme později.</p>
+ <div class="sunmark" aria-hidden="true"><svg viewBox="0 0 112 66"><circle cx="85" cy="25" r="24" fill="#dd6b49"/><path d="M0 66 27 16 54 66Z" fill="#aabc77"/><path d="M35 66 62 32 91 66Z" fill="#496d70"/></svg></div>
+</section>
+<section class="history block" id="historie">
+ <div class="wrap"><h2>Ostrov, který má svůj příběh</h2>
+ <div class="feature-grid">
+  <div><h3>Kde se vzaly Sporady?</h3><p>Severní Sporady jsou souostrovím v Egejském moři u východního pobřeží řecké pevniny. Jejich jméno odkazuje na ostrovy roztroušené po moři. Každý z nich má jinou povahu: od rušných přístavů po tiché lesy a chráněné zátoky.</p><div class="island-list"><div><b>Skiathos</b><span>Pláže a přístav</span></div><div><b>Skopelos</b><span>Piniové lesy a film</span></div><div><b>Alonissos</b><span>Mořský park</span></div><div><b>Skyros</b><span>Tradice a příroda</span></div></div></div>
+  <figure><div class="photo"><img src="https://www.discovergreece.com/sites/default/files/styles/sc_1920x1000/public/2021-02/kechria_beach.jpg" alt="Pobřeží Skiathosu a Egejské moře" loading="lazy"></div><figcaption class="credit">Foto: <a href="https://www.discovergreece.com/thessaly-sporades/skiathos">Discover Greece</a></figcaption></figure>
+ </div>
+ <div class="feature-grid">
+  <figure><div class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Kastro_Skiathos.jpg/960px-Kastro_Skiathos.jpg" alt="Zbytky středověkého města Kastro" loading="lazy"></div><figcaption class="credit"><a href="https://commons.wikimedia.org/wiki/File:Kastro_Skiathos.jpg">Herbert wie / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+  <div><h3>Od pirátů k řecké nezávislosti</h3><ol class="timeline"><li><b>Antika</b><span>Ostrůvek osídlený lidmi, kteří žili z moře, obchodu a půdy.</span></li><li><b>Středověk</b><span>Obyvatelé kvůli nájezdům opouštějí přístav a nacházejí útočiště v opevněném Kastru.</span></li><li><b>1807</b><span>Klášter Evangelistria se stává místem setkání řeckých bojovníků za nezávislost.</span></li><li><b>19. století</b><span>Život se vrací ke starému přístavu; ostrov má silnou námořní tradici.</span></li><li><b>Dnes</b><span>Zelené kopce a pláže lákají návštěvníky, přístav zůstává srdcem města.</span></li></ol></div>
+ </div>
+ <aside class="pull"><strong>První řecká vlajka? Právě tady.</strong><p>V klášteře Evangelistria byla roku 1807 podle tradice vztyčena raná řecká vlajka s bílým křížem na modrém poli.</p></aside>
+ </div>
+</section>
+<section class="wrap block" id="plaze">
+ <h2>Na každou pláž jiný den</h2><p class="lead">Na tak malém ostrově je neuvěřitelné množství pláží. Některé leží přímo pod borovicemi, jiné najdeme jen z paluby lodi.</p>
+ <article class="wide-feature"><figure><div class="photo"><img src="https://www.discovergreece.com/sites/default/files/styles/sc_1920x1000/public/2021-01/koukounaries_beach_blues_greens.jpg" alt="Zlatá pláž Koukounaries lemovaná borovicemi" loading="lazy"></div><figcaption class="credit">Foto: <a href="https://www.discovergreece.com/experiences/be-seduced-natural-charms-skiathos-koukounaries-beach">Discover Greece</a></figcaption></figure><h3>Koukounaries — ve stínu borovic</h3><p>Jemný písek, mělká voda a borovicový les u chráněné laguny Strofylia. Ideální místo na první rodinné koupání, s lehátky i vodními sporty.</p><div class="meta"><span>Autem</span><span>Písek</span><span>Občerstvení</span></div></article>
+ <div class="cards">
+  <article class="place-card"><figure><div class="photo"><img src="https://www.discovergreece.com/sites/default/files/styles/sc_735x500/public/2020-07/lalaria10.jpg" alt="Bílé skály a oblázky na pláži Lalaria" loading="lazy"></div><figcaption class="credit">Foto: <a href="https://www.discovergreece.com/experiences/boat-trip-skiathos-remote-and-wild-lalaria-beach">Discover Greece</a></figcaption></figure><h3>Lalaria — bílé útesy</h3><p>Kamenná brána, bílé oblázky a neskutečně modrá voda. Na pláž se dostaneme jen lodí, pokud dovolí počasí.</p><div class="meta"><span>Lodí</span><span>Oblázky</span><span>Vlastní voda</span></div></article>
+  <article class="place-card"><figure><div class="photo"><img src="https://www.discovergreece.com/sites/default/files/styles/sc_640x930/public/2022-05/mandraki_beach_skiathos.jpg" alt="Přírodní pobřeží Mandraki" loading="lazy"></div><figcaption class="credit">Foto: <a href="https://www.discovergreece.com/travel-ideas/best-of/10-best-beaches-skiathos">Discover Greece</a></figcaption></figure><h3>Mandraki — divočejší Řecko</h3><p>Skrytější zátoky a cesta mezi borovicemi. Severozápadní pobřeží je klidnější, ale při větru může být moře živější.</p><div class="meta"><span>Autem + pěšky</span><span>Písek</span><span>Příroda</span></div></article>
+  <article class="place-card"><figure><div class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Agia_Eleni_Beach_Skiathos.jpg/960px-Agia_Eleni_Beach_Skiathos.jpg" alt="Pláž Agia Eleni" loading="lazy"></div><figcaption class="credit"><a href="https://commons.wikimedia.org/wiki/File:Agia_Eleni_Beach_Skiathos.jpg">Vogler / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure><h3>Agia Eleni — za západem slunce</h3><p>Na západním konci ostrova si užijeme odpolední koupání a poslední sluneční paprsky nad mořem.</p><div class="meta"><span>Autem</span><span>Písek</span><span>Západ slunce</span></div></article>
+  <article class="place-card"><figure><div class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Aerial_view_of_Megali_Ammos_Beach,_Skiathos,_Greece_(51694922032).jpg/960px-Aerial_view_of_Megali_Ammos_Beach,_Skiathos,_Greece_(51694922032).jpg" alt="Letecký pohled na Megali Ammos" loading="lazy"></div><figcaption class="credit"><a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Megali_Ammos_Beach,_Skiathos,_Greece_(51694922032).jpg">dronepicr / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure><h3>Megali Ammos — moře za rohem</h3><p>Dlouhá pláž nedaleko města. Můžeme se tu zastavit i bez auta, třeba na ranní koupání nebo oběd u vody.</p><div class="meta"><span>Pěšky z města</span><span>Písek</span><span>Taverny</span></div></article>
+ </div>
+ <aside class="note-box"><h3>A co ještě?</h3><p>Vromolimnos pro vodní sporty, Banana Beach pro živější atmosféru, Aselinos pro přírodnější pobřeží a Tsougria pro malý lodní výlet.</p></aside>
+</section>
+<section class="town block" id="vylety">
+ <div class="wrap"><h2>Když zrovna nejsme na pláži</h2><p class="lead">Skiathos není jen moře. Stačí zabočit do uličky, vyjet do kopců nebo se vydat pěšky za výhledem.</p>
+ <div class="cards">
+  <article class="place-card"><figure><div class="photo"><img src="https://www.discovergreece.com/sites/default/files/styles/sc_735x500/public/2021-01/plaka_district_in_skiathos_town.jpg" alt="Tradiční uličky čtvrti Plakes" loading="lazy"></div><figcaption class="credit">Foto: <a href="https://www.discovergreece.com/experiences/walking-tour-skiathos-town">Discover Greece</a></figcaption></figure><h3>Uličky Skiathosu</h3><p>Schody, bílé domy, barevné okenice a květiny. Projdeme se starou čtvrtí Plakes a podél přístavu se zastavíme na kávu.</p></article>
+  <article class="place-card"><figure><div class="photo"><img src="https://www.discovergreece.com/sites/default/files/styles/sc_1920x1000/public/2021-10/view-of-skiathos-from-bourtzi.jpg" alt="Výhled na město z poloostrova Bourtzi" loading="lazy"></div><figcaption class="credit">Foto: <a href="https://www.discovergreece.com/experiences/walking-tour-skiathos-town">Discover Greece</a></figcaption></figure><h3>Bourtzi</h3><p>Malý poloostrov rozděluje starý a nový přístav. Mezi borovicemi najdeme stopy benátské pevnosti a krásný výhled na město.</p></article>
+  <article class="place-card"><figure><div class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Kastro_Skiathos.jpg/960px-Kastro_Skiathos.jpg" alt="Kastro na severním pobřeží" loading="lazy"></div><figcaption class="credit"><a href="https://commons.wikimedia.org/wiki/File:Kastro_Skiathos.jpg">Herbert wie / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure><h3>Kastro</h3><p>Ruiny bývalého opevněného města stojí nad dramatickým severním pobřežím. Procházku po nerovném terénu můžeme spojit s výhledy.</p></article>
+  <article class="place-card"><figure><div class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Kloster_Evangelistria_Skiathos.JPG/500px-Kloster_Evangelistria_Skiathos.JPG" alt="Klášter Evangelistria v kopcích" loading="lazy"></div><figcaption class="credit"><a href="https://commons.wikimedia.org/wiki/File:Kloster_Evangelistria_Skiathos.JPG">Herbert wie / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure><h3>Evangelistria</h3><p>Historický klášter v zeleném vnitrozemí. Klidné nádvoří, tradice a příběh řecké nezávislosti. Na návštěvu si vezmeme vhodné oblečení.</p></article>
+ </div>
+ <div class="dishes"><div class="dish"><b>Agios Nikolaos</b><span>Kostel s hodinovou věží a panoramatickým pohledem na přístav. Ideální na večerní fotografii.</span></div><div class="dish"><b>Dům Papadiamantise</b><span>Muzeum slavného řeckého spisovatele v centru města.</span></div><div class="dish"><b>Procházka piniovým lesem</b><span>Vnitrozemí nabízí pěší cesty, stín a výhledy na ostrov.</span></div><div class="dish"><b>Letadla nad mořem</b><span>Pozorování přistávajících letadel z povoleného bezpečného místa poblíž letiště; zůstaneme mimo nebezpečnou zónu za motory.</span></div></div>
+ </div>
+</section>
+<section class="food block" id="jidlo">
+ <div class="wrap"><h2>Dovolená, která chutná</h2><p class="lead">Řecké jídlo je společenská záležitost. Objednáme si několik talířů doprostřed stolu, ochutnáme a budeme si užívat, že nikam nemusíme spěchat.</p>
+ <div class="food-grid">
+  <article><figure><div class="photo"><img src="https://www.discovergreece.com/sites/default/files/styles/sc_1920x1000/public/2023-03/the_greek_breakfast_experience.jpg" alt="Tradiční řecká snídaně" loading="lazy"></div><figcaption class="credit">Foto: <a href="https://www.discovergreece.com/travel-ideas/cover-story/greek-breakfast-experience">Discover Greece</a></figcaption></figure><h3>Ráno po řecku</h3><p>Hustý jogurt, med, ořechy, pečivo, ovoce a káva. Nejlepší začátek pomalého dne u moře.</p></article>
+  <article><figure><div class="photo"><img src="https://www.discovergreece.com/sites/default/files/inline-images/AON_00032_20150422__DSC6714_4000.JPG" alt="Řecké souvlaki" loading="lazy"></div><figcaption class="credit">Foto: <a href="https://www.discovergreece.com/travel-ideas/best-of/top-9-greek-dishes-you-can-find-athens">Discover Greece</a></figcaption></figure><h3>Večer v taverně</h3><p>Grilované maso, pita, sýry, předkrmy, ryby pro milovníky moře a salát s olivovým olejem.</p></article>
+ </div>
+ <div class="dishes"><div class="dish"><b>Strifti</b><span>Spirálový sýrový koláč z křehkého filo těsta, typický pro Sporady.</span></div><div class="dish"><b>Souvlaki a gyros</b><span>Grilované špízy nebo maso z rožně, s pitou či bramborami.</span></div><div class="dish"><b>Meze</b><span>Malé předkrmy na sdílení: tzatziki, olivy, grilovaný sýr, fava.</span></div><div class="dish"><b>Chamalia</b><span>Místní slavnostní sladkosti s ořechy a medem.</span></div><div class="dish"><b>Na kávu</b><span>Frappé, freddo espresso nebo freddo cappuccino.</span></div><div class="dish"><b>Na zdraví</b><span>Řecké víno, ouzo nebo lokální ovocné likéry.</span></div></div>
+ <aside class="grandpa"><h2>Dědova gastronomická edice</h2><p class="lead">Řecko bez ryb a rajčat? Žádný problém.</p>
+  <div class="dishes"><div class="dish"><b>Kuřecí či vepřové souvlaki</b><span>Grilované maso, hranolky nebo pita. Bez rajčat a výrazných omáček.</span></div><div class="dish"><b>Paidakia</b><span>Grilované jehněčí kotletky, citron a brambory.</span></div><div class="dish"><b>Kuře na citronu</b><span>S pečenými bramborami, případně jemnou zeleninou na boku.</span></div><div class="dish"><b>Tiropita</b><span>Křupavý sýrový koláč, ideální i na svačinu.</span></div><div class="dish"><b>Keftedes</b><span>Masové kuličky; požádáme o variantu bez rajčatové omáčky.</span></div><div class="dish"><b>Grilovaný sýr</b><span>Saganaki s citronem, pita a brambory.</span></div></div>
+  <div class="phrase"><strong lang="el">Χωρίς ντομάτα και χωρίς ψάρι, παρακαλώ.</strong><small>Bez rajčat a bez ryb, prosím.</small></div>
+ </aside>
+ </div>
+</section>
+<section class="boat block" id="skopelos">
+ <div class="wrap"><h2>Za obzor</h2><p class="lead">Jednou necháme auto na Skiathosu a vyměníme ho za loď. Vydáme se na ostrov, který znají všichni fanoušci filmu Mamma Mia!</p>
+ <article class="wide-feature"><figure><div class="photo"><img src="https://visitthessaly.gr/sites/default/files/2025-05/S-Ai-Giannis-Kastri%20%287%29.jpg" alt="Kaplička Agios Ioannis na skalním výběžku na Skopelosu" loading="lazy"></div><figcaption class="credit">Foto: <a href="https://visitthessaly.gr/protaseis/agios-ioannis-sto-kastri-skopelos">Visit Thessaly</a></figcaption></figure><h3>Jeden den na ostrově Mamma Mia!</h3><p>Skopelos má malebné vesnice, pláže obklopené zelení a slavnou kapličku vysoko nad mořem. Na její vrchol vede mnoho schodů, výhledy však stojí za to.</p></article>
+ <div class="halfphotos"><figure><div class="photo"><img src="https://www.discovergreece.com/sites/default/files/styles/sc_658x483/public/2019-12/church_overlooking_skopelos_bay-1.jpg" alt="Výhled přes zátoku na město Skopelos" loading="lazy"></div><figcaption class="credit">Foto: Discover Greece</figcaption></figure><figure><div class="photo"><img src="https://www.discovergreece.com/sites/default/files/styles/hd_half/public/2019-12/1_lagstone_streets_with_whitewashed_stairs_flowers_on_the_patios_pretty_windowsills_well-kept_homes_at_skopelos_town-1.jpg" alt="Bílé uličky a květiny ve městě Skopelos" loading="lazy"></div><figcaption class="credit">Foto: Discover Greece</figcaption></figure></div>
+ <ul class="trip-list"><li><b>Ráno</b><span>Loď do přístavu Glossa (Loutraki), rychlý spoj asi 30 minut.</span></li><li><b>Dopoledne</b><span>Vesnička Glossa a výlet ke kapličce Agios Ioannis.</span></li><li><b>Odpoledne</b><span>Koupání na Kastani nebo Panormos, oběd v taverně.</span></li><li><b>Večer</b><span>Návrat lodí do Skiathosu podle jízdního řádu.</span></li></ul>
+ <p class="map-note">Program je návrh: místní dopravu i červnové trajekty ověříme před cestou.</p>
+ <div class="trip-alternative"><h3>Alternativa: Alonissos</h3><p>O něco tišší ostrov, stará Hora a národní mořský park s populací ohrožených tuleňů středomořských. Spíš jako samostatný celodenní lodní výlet.</p></div>
+ </div>
+</section>
+<section class="wrap block" id="mapa">
+ <h2>Naše mapa dobrodružství</h2><p class="lead">Vyberte, co vás láká. Na mapě najdete místa z průvodce a odkazy, které se budou hodit při výletech.</p>
+ <div class="filters" aria-label="Filtrovat místa"><button type="button" data-filter="all" aria-pressed="true">Všechno</button><button type="button" data-filter="beach" aria-pressed="false">Pláže</button><button type="button" data-filter="sight" aria-pressed="false">Památky a výhledy</button><button type="button" data-filter="trip" aria-pressed="false">Lodní výlety</button></div>
+ <div class="map explore-map" id="explore-map" aria-label="Interaktivní mapa míst"><div class="map-fallback">Mapa se načítá. Místa lze otevřít také v seznamu níže.</div></div>
+ <div class="pin-list" id="pin-list"></div>
+ <p class="map-note">Poloha ubytování zatím není známá. Do mapy ji přidáme po výběru apartmánu.</p>
+</section>
+<section class="outro block" id="video">
+ <div class="wrap"><h2>Tak co, těšíte se?</h2><p class="lead">Ještě jeden pohled na ostrov, na kterém nás čeká společné dobrodružství.</p>
+ <div class="movie" id="movie"><button type="button" id="play-video" aria-label="Přehrát video o Skiathosu"><img src="https://i.ytimg.com/vi/6LlOzL0Peeg/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></button></div>
+ <a class="movie-link" href="https://www.youtube.com/watch?v=6LlOzL0Peeg" target="_blank" rel="noopener">Otevřít video na YouTube ↗</a>
+ <p class="last-line">Nejhezčí na téhle dovolené bude, že ji zažijeme společně.</p></div>
+</section>
+</main>
+<footer class="wrap footer">
+ <div class="footer-top"><span>Vánoční poklad · Skiathos</span><a href="#pruvodce">Zpět nahoru ↑</a></div>
+ <details><summary>Zdroje a fotografie</summary><ul>
+  <li><a href="https://www.visitgreece.gr/en/islands/sporades/skiathos">Visit Greece – Skiathos</a> · <a href="https://www.visitgreece.gr/en/mainland/sporades">Sporady</a> · <a href="https://www.visitgreece.gr/en/experiences/gastronomy/greek-wines/the-cuisine-of-skiathos">Kuchyně</a></li>
+  <li><a href="https://www.discovergreece.com/thessaly-sporades/skiathos">Discover Greece – ostrov</a> · <a href="https://www.discovergreece.com/itineraries/very-best-skiathos-6-days">Výlety</a> · <a href="https://www.discovergreece.com/thessaly-sporades/skopelos">Skopelos</a></li>
+  <li><a href="https://visitthessaly.gr/en/destinations/skiathos-cosmopolitan-charm">Visit Thessaly</a> · <a href="https://visit.skopelos.gr/en">Oficiální turistický web Skopelosu</a></li>
+  <li><a href="https://www.ryanair.com/gb/en/flights/flights-from-prague-to-skiathos">Přímý let Praha–Skiathos</a> · <a href="https://seatemperature.info/june/skiathos-water-temperature.html">Červnové teploty</a> · <a href="https://mlines.gr/skiathos-to-skopelos-ferry/">Trajekt</a></li>
+  <li>Fotografie jsou odkázány na zdrojové weby Discover Greece, Visit Thessaly a Wikimedia Commons, s kredity u snímků. Snímky z Wikimedia se zobrazují v upraveném výřezu.</li>
+  <li>Mapová data: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Značky jsou orientační.</li>
+ </ul></details>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+'use strict';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prague=[50.1008,14.26],airport=[39.176725,23.500883],town=[39.163,23.4898],kouk=[39.14818,23.40259];
+const photos={
+ town:'https://www.discovergreece.com/sites/default/files/styles/sc_1920x1000/public/2021-11/bourtzi_skiathos.jpg',
+ kouk:'https://www.discovergreece.com/sites/default/files/styles/sc_1920x1000/public/2021-01/koukounaries_beach_blues_greens.jpg',
+ lalaria:'https://www.discovergreece.com/sites/default/files/styles/sc_735x500/public/2020-07/lalaria10.jpg',
+ mandraki:'https://www.discovergreece.com/sites/default/files/styles/sc_640x930/public/2022-05/mandraki_beach_skiathos.jpg',
+ eleni:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Agia_Eleni_Beach_Skiathos.jpg/960px-Agia_Eleni_Beach_Skiathos.jpg',ammos:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Aerial_view_of_Megali_Ammos_Beach,_Skiathos,_Greece_(51694922032).jpg/960px-Aerial_view_of_Megali_Ammos_Beach,_Skiathos,_Greece_(51694922032).jpg',kastro:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Kastro_Skiathos.jpg/960px-Kastro_Skiathos.jpg',monastery:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Kloster_Evangelistria_Skiathos.JPG/500px-Kloster_Evangelistria_Skiathos.JPG',
+ skopelos:'https://www.discovergreece.com/sites/default/files/styles/sc_658x483/public/2019-12/church_overlooking_skopelos_bay-1.jpg',
+ agios:'https://visitthessaly.gr/sites/default/files/2025-05/S-Ai-Giannis-Kastri%20%287%29.jpg'
+};
+const places=[
+ {name:'Koukounaries',cat:'beach',pos:kouk,img:'kouk',desc:'Písek a borovicový les.'},
+ {name:'Lalaria',cat:'beach',pos:[39.20654,23.47893],img:'lalaria',desc:'Bílé útesy. Pouze lodí, pokud dovolí počasí.'},
+ {name:'Mandraki',cat:'beach',pos:[39.169,23.397],img:'mandraki',desc:'Přírodní pobřeží; část cesty pěšky.'},
+ {name:'Agia Eleni',cat:'beach',pos:[39.153,23.392],img:'eleni',desc:'Západní pobřeží a západ slunce.'},
+ {name:'Megali Ammos',cat:'beach',pos:[39.160,23.482],img:'ammos',desc:'Blízko města, snadné koupání.'},
+ {name:'Bourtzi',cat:'sight',pos:[39.1617,23.4910],img:'town',desc:'Poloostrov a výhled na přístav.'},
+ {name:'Kastro',cat:'sight',pos:[39.213,23.458],img:'kastro',desc:'Ruiny opevněného středověkého města.'},
+ {name:'Evangelistria',cat:'sight',pos:[39.1904,23.4811],img:'monastery',desc:'Klášter a příběh řecké vlajky.'},
+ {name:'Agios Nikolaos',cat:'sight',pos:[39.164,23.490],desc:'Panoramatický výhled na město.'},
+ {name:'Skopelos – Glossa',cat:'trip',pos:[39.174,23.607],img:'skopelos',desc:'Příjezd trajektem do přístavu Loutraki.',query:'Loutraki port Glossa Skopelos Greece'},
+ {name:'Agios Ioannis – Skopelos',cat:'trip',pos:[39.17481,23.65152],img:'agios',desc:'Kaplička z filmu Mamma Mia!'}
+];
+const mapQuery=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.query||p.name+' '+(p.cat==='trip'?'Greece':'Skiathos Greece'));
+const categories={beach:'Pláž',sight:'Místo',trip:'Výlet'};
+function icon(cat,label){return L.divIcon({className:'map-pin '+cat,html:'<span>'+label+'</span>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-15]})}
+function mapBase(id,options){
+ const el=document.getElementById(id);el.replaceChildren();let m=L.map(el,options);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m);return m
+}
+const scenes=[
+ {center:[45,19],zoom:5,label:'Praha → Skiathos · 1 420 km'},
+ {center:[39.19,23.65],zoom:9,label:'Severní Sporady · Egejské moře'},
+ {center:airport,zoom:14,label:'Přistání · letiště JSI'},
+ {center:airport,zoom:15,label:'Půjčení auta · letiště'},
+ {center:town,zoom:15,label:'Město Skiathos · apartmán'},
+ {center:[39.18,23.46],zoom:12,label:'Objevujeme ostrov'}
+];
+let jmap=null,journeyGroup=null,travelFrame=0,sceneIndex=-1,explore=null,layer=null,activeFilter='all',markers=new Map();
+function linePath(path,color,dash='6 8'){return L.polyline(path,{color,weight:4,dashArray:dash,opacity:.9,lineCap:'round'}).addTo(journeyGroup)}
+function animateMarker(from,to,symbol,duration){
+ const mk=L.marker(from,{icon:L.divIcon({className:'map-travel',html:symbol,iconSize:[30,30],iconAnchor:[15,15]})}).addTo(journeyGroup);
+ if(reduced){mk.setLatLng(to);return}
+ let start=0;
+ function step(t){if(!start)start=t;const v=Math.min(1,(t-start)/duration);mk.setLatLng([from[0]+(to[0]-from[0])*v,from[1]+(to[1]-from[1])*v]);if(v<1)travelFrame=requestAnimationFrame(step)}
+ travelFrame=requestAnimationFrame(step)
+}
+function changeScene(i,scroll=false){
+ i=Math.min(Math.max(0,i),scenes.length-1);
+ if(i===sceneIndex&&!scroll)return;
+ sceneIndex=i;const s=scenes[i];document.querySelectorAll('.scene').forEach((el,k)=>el.classList.toggle('active',k===i));document.getElementById('scene-caption').textContent=s.label;document.getElementById('prev-scene').disabled=i===0;document.getElementById('next-scene').disabled=i===scenes.length-1;
+ if(scroll)document.querySelector('[data-scene="'+i+'"]').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+ if(!jmap)return;cancelAnimationFrame(travelFrame);journeyGroup.clearLayers();
+ if(reduced||i===0)jmap.setView(s.center,s.zoom,{animate:false});else jmap.flyTo(s.center,s.zoom,{duration:.8});
+ if(i===0){linePath([prague,airport],'#dd6b49');L.circleMarker(prague,{radius:5,color:'#324830',fillOpacity:1}).bindTooltip('Praha',{permanent:true,direction:'left'}).addTo(journeyGroup);L.circleMarker(airport,{radius:5,color:'#174d70',fillOpacity:1}).bindTooltip('Skiathos',{permanent:true,direction:'right'}).addTo(journeyGroup);animateMarker(prague,airport,'✈️',1800)}
+ if(i===1){[[airport,'Skiathos'],[[39.12,23.73],'Skopelos'],[[39.16,23.9],'Alonissos']].forEach(([pos,name])=>L.circleMarker(pos,{radius:5,color:'#174d70',fillOpacity:1}).bindTooltip(name,{permanent:true,direction:'top'}).addTo(journeyGroup))}
+ if(i===2||i===3){L.marker(airport,{icon:icon('sight',i===2?'✈':'🚗')}).bindTooltip('Letiště JSI',{permanent:true,direction:'top'}).addTo(journeyGroup)}
+ if(i===4){linePath([airport,town],'#dd6b49');L.marker(town,{icon:icon('sight','⌂')}).bindTooltip('Město Skiathos',{permanent:true,direction:'top'}).addTo(journeyGroup);animateMarker(airport,town,'🚗',1200)}
+ if(i===5){places.filter(p=>p.cat==='beach').forEach(p=>L.marker(p.pos,{icon:icon('beach','●')}).addTo(journeyGroup));linePath([town,kouk],'#dd6b49');L.marker(town,{icon:icon('sight','⌂')}).addTo(journeyGroup)}
+}
+function openPlace(p){if(explore){const m=markers.get(p.name);if(m){explore.setView(p.pos,14,{animate:!reduced});m.openPopup();return}}window.open(mapQuery(p),'_blank','noopener')}
+function showPlaces(filter){
+ activeFilter=filter;document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
+ let list=document.getElementById('pin-list');list.replaceChildren();if(layer)layer.clearLayers();markers.clear();
+ const selected=places.filter(p=>filter==='all'||p.cat===filter);
+ for(const p of selected){
+  const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+p.name+'</span><span>'+categories[p.cat]+' ↗</span>';b.addEventListener('click',()=>openPlace(p));list.append(b);
+  if(layer){
+   const marker=L.marker(p.pos,{icon:icon(p.cat,p.cat==='beach'?'●':p.cat==='trip'?'≈':'★')});
+   const photo=p.img?'<img src="'+photos[p.img]+'" alt="'+p.name+'" loading="lazy">':'';
+   marker.bindPopup(photo+'<strong>'+p.name+'</strong><p>'+p.desc+'</p><a target="_blank" rel="noopener" href="'+mapQuery(p)+'">Otevřít navigaci ↗</a>');
+   marker.addTo(layer);markers.set(p.name,marker);
+  }
+ }
+ if(explore&&selected.length){const bounds=L.latLngBounds(selected.map(p=>p.pos));explore.fitBounds(bounds,{padding:[25,25],maxZoom:13,animate:!reduced})}
+}
+if(window.L){
+ jmap=mapBase('journey-map',{zoomControl:false,scrollWheelZoom:false,dragging:false,doubleClickZoom:false,touchZoom:false,keyboard:false,boxZoom:false,attributionControl:true});journeyGroup=L.layerGroup().addTo(jmap);
+ explore=mapBase('explore-map',{scrollWheelZoom:false});layer=L.layerGroup().addTo(explore);
+}
+changeScene(0);
+document.getElementById('prev-scene').addEventListener('click',()=>changeScene(sceneIndex-1,true));
+document.getElementById('next-scene').addEventListener('click',()=>changeScene(sceneIndex+1,true));
+let queued=false;const story=document.getElementById('story');
+function observeScroll(){
+ if(queued)return;queued=true;requestAnimationFrame(()=>{
+  queued=false;const r=story.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  const target=innerHeight*(innerWidth<700?.78:.48);let best=0,dist=Infinity;
+  document.querySelectorAll('.scene').forEach((el,i)=>{const a=el.getBoundingClientRect();const d=Math.abs(a.top+a.height/2-target);if(d<dist){dist=d;best=i}});
+  changeScene(best)
+ });
+}
+window.addEventListener('scroll',observeScroll,{passive:true});window.addEventListener('resize',()=>{if(jmap)jmap.invalidateSize();if(explore)explore.invalidateSize();observeScroll()},{passive:true});
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>showPlaces(b.dataset.filter)));
+showPlaces('all');
+document.querySelectorAll('.photo img').forEach(img=>{const fail=()=>img.parentElement.classList.add('failed');img.addEventListener('error',fail);if(img.complete&&!img.naturalWidth)fail()});
+document.getElementById('play-video').addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/6LlOzL0Peeg?autoplay=1&playsinline=1';f.title='Skiathos – závěrečné video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;document.getElementById('movie').replaceChildren(f)});
+</script>
+</body>
+</html>
