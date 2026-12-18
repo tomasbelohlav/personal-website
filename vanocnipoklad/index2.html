@@ -186,7 +186,7 @@ function codeMarkup(n){
   return '<form class="form" data-form="'+n+'"><input aria-label="'+label+'" name="code" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="'+label+'" required><button class="action" type="submit">Odemknout</button></form><p class="status error" id="error-'+n+'" role="alert"'+(failed.has(n)?'':' hidden')+'>To ještě není správně. Zkuste to znovu.</p><button class="plain hint-button" type="button" data-hint="'+n+'" aria-expanded="'+revealedHints.has(n)+'">Kde najdu '+(n===4?'indicii':'kód')+'?</button><p class="hint" id="hint-'+n+'"'+(revealedHints.has(n)?'':' hidden')+'>'+HINTS[n]+'</p>';
 }
 function lostResults(){
-  return '<p class="lost-question">Hledejte u rybníku strom se třemi hnízdy.</p><div class="lost-actions"><button class="action" type="button" data-lost-photo aria-expanded="false" aria-controls="lost-photo">Fotka místa</button><div id="lost-photo" class="lost-photo" hidden></div><a class="action" href="https://www.google.com/maps/search/?api=1&amp;query=49.3547222222%2C14.7097222222" target="_blank" rel="noopener">GPS místa</a></div>';
+  return '<p class="lost-question">Hledejte u rybníku strom se třemi hnízdy.</p><div class="lost-actions"><button class="action" type="button" data-lost-photo aria-expanded="false" aria-controls="lost-photo">Fotka místa</button><div id="lost-photo" class="lost-photo" hidden></div></div>';
 }
 function lostQuestion(){
   return '<p class="lost-question">Našli už jste na půdě další nápovědu?</p><p>Jaký je titulek na papíru?</p><form class="form" data-lost-form><input name="answer" aria-label="Titulek na papíru" placeholder="Zadejte titulek" autocapitalize="off" autocomplete="off" required><button class="action" type="submit">Otevřít nápovědu</button><p class="lost-error" id="lost-error" role="status" hidden>Titulek nesedí. Zkuste to znovu.</p></form>';
@@ -272,7 +272,7 @@ steps.addEventListener('click',e=>{
   if(b.hasAttribute('data-lost-photo')){
     const photo=document.querySelector('#lost-photo');
     const open=photo.hidden;
-    if(open&&!photo.firstChild){const img=document.createElement('img');img.src='./rybnik-poklad.webp';img.alt='Strom u rybníku s označeným místem pokladu';photo.append(img);}
+    if(open&&!photo.firstChild){const img=document.createElement('img');img.src='./rybnik-poklad.webp?v=2';img.alt='Strom u rybníku s označeným místem pokladu';photo.append(img);}
     photo.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Skrýt fotku':'Fotka místa';
     return;
   }
