@@ -297,7 +297,7 @@ img{display:block;width:100%;height:auto;object-fit:cover}
 </section>
 <section class="outro block" id="video">
  <div class="wrap"><h2>Tak co, těšíte se?</h2><p class="lead">Ještě jeden pohled na ostrov, na kterém nás čeká společné dobrodružství.</p>
- <div class="movie" id="movie"><button type="button" id="play-video" aria-label="Přehrát video o Skiathosu"><img src="https://i.ytimg.com/vi/6LlOzL0Peeg/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></button></div>
+ <div class="movie" id="movie"><iframe src="https://www.youtube-nocookie.com/embed/6LlOzL0Peeg?playsinline=1" title="Skiathos – závěrečné video" loading="eager" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
  <a class="movie-link" href="https://www.youtube.com/watch?v=6LlOzL0Peeg" target="_blank" rel="noopener">Otevřít video na YouTube ↗</a>
  <p class="last-line">Nejhezčí na téhle dovolené bude, že ji zažijeme společně.</p></div>
 </section>
@@ -441,7 +441,7 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
 showPlaces('all');
 observeScroll();
 document.querySelectorAll('.photo img').forEach(img=>{const fail=()=>img.parentElement.classList.add('failed');img.addEventListener('error',fail);if(img.complete&&!img.naturalWidth)fail()});
-document.getElementById('play-video').addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/6LlOzL0Peeg?autoplay=1&playsinline=1';f.title='Skiathos – závěrečné video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;document.getElementById('movie').replaceChildren(f)});
+
 </script>
 </body>
 </html>
