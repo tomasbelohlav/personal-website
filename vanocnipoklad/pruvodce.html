@@ -52,7 +52,7 @@ img{display:block;width:100%;height:auto;object-fit:cover}
 .hero .credit{position:absolute;right:12px;top:8px;color:white;text-shadow:0 1px 3px black}
 .intro{padding:29px 0 32px;position:relative}
 .intro p{font-size:clamp(20px,3.8vw,31px);line-height:1.35;max-width:780px}
-.intro strong{color:var(--ink)}
+.intro strong{color:var(--ink);display:block;margin-top:8px}
 .jump{display:flex;gap:8px;flex-wrap:wrap;padding-top:24px}
 .jump a{display:inline-flex;align-items:center;min-height:40px;padding:7px 13px;border:1px solid var(--line);border-radius:100px;font-size:14px;text-decoration:none;font-weight:600}
 .jump a:hover{background:var(--gold);border-color:var(--gold)}
@@ -82,7 +82,7 @@ img{display:block;width:100%;height:auto;object-fit:cover}
 .map-pin{border:0!important;background:none!important}
 .map-pin span{width:30px;height:30px;display:grid;place-items:center;background:var(--ink);border:2px solid white;border-radius:50%;color:white;font-size:15px;font-weight:700;box-shadow:0 2px 6px #0003}
 .map-pin.beach span{background:#174d70}.map-pin.sight span{background:#324830}.map-pin.trip span{background:#dd6b49}
-.map-travel{font-size:25px;line-height:1;filter:drop-shadow(0 1px 2px white);white-space:nowrap}
+.map-travel{font-size:25px;line-height:1;filter:drop-shadow(0 1px 2px white);white-space:nowrap}.map-travel svg{display:block;width:30px;height:30px;transform-origin:50% 50%}
 .map-note{font-size:13px;margin-top:10px}
 .history{background:#e5e9d8}
 .feature-grid{display:grid;gap:28px;align-items:center;margin-top:30px}
@@ -358,11 +358,21 @@ const scenes=[
 let jmap=null,journeyGroup=null,travelFrame=0,sceneIndex=-1,explore=null,layer=null,activeFilter='all',markers=new Map();
 function linePath(path,color,dash='6 8'){return L.polyline(path,{color,weight:4,dashArray:dash,opacity:.9,lineCap:'round'}).addTo(journeyGroup)}
 function animateMarker(from,to,symbol,duration){
- const mk=L.marker(from,{icon:L.divIcon({className:'map-travel',html:symbol,iconSize:[30,30],iconAnchor:[15,15]})}).addTo(journeyGroup);
+ let artwork=symbol;
+ if(symbol==='✈️'){
+  const a=jmap.project(from),b=jmap.project(to);
+  const angle=Math.atan2(b.x-a.x,a.y-b.y)*180/Math.PI;
+  artwork='<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate('+angle+'deg)"><path d="M12 2c1 0 1.7 1.4 1.7 3v4l8 5v2l-8-2.6v5.1l2.4 1.9V22L12 20.8 7.9 22v-1.6l2.4-1.9v-5.1L2 16v-2l8.3-5V5c0-1.6.7-3 1.7-3Z" fill="#174d70" stroke="#f6f4e9" stroke-width=".6" stroke-linejoin="round"/></svg>';
+ }
+ const mk=L.marker(from,{icon:L.divIcon({className:'map-travel',html:artwork,iconSize:[30,30],iconAnchor:[15,15]})}).addTo(journeyGroup);
  if(reduced){mk.setLatLng(to);return}
  let start=0;
  function step(t){if(!start)start=t;const v=Math.min(1,(t-start)/duration);mk.setLatLng([from[0]+(to[0]-from[0])*v,from[1]+(to[1]-from[1])*v]);if(v<1)travelFrame=requestAnimationFrame(step)}
  travelFrame=requestAnimationFrame(step)
+}
+function fitFlight(){
+ if(!jmap)return;
+ jmap.fitBounds(L.latLngBounds([prague,airport]),{padding:[46,32],maxZoom:6,animate:false});
 }
 function changeScene(i,scroll=false){
  i=Math.min(Math.max(0,i),scenes.length-1);
@@ -370,8 +380,8 @@ function changeScene(i,scroll=false){
  sceneIndex=i;const s=scenes[i];document.querySelectorAll('.scene').forEach((el,k)=>el.classList.toggle('active',k===i));document.getElementById('scene-caption').textContent=s.label;document.getElementById('prev-scene').disabled=i===0;document.getElementById('next-scene').disabled=i===scenes.length-1;
  if(scroll)document.querySelector('[data-scene="'+i+'"]').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
  if(!jmap)return;cancelAnimationFrame(travelFrame);journeyGroup.clearLayers();
- if(reduced||i===0)jmap.setView(s.center,s.zoom,{animate:false});else jmap.flyTo(s.center,s.zoom,{duration:.8});
- if(i===0){linePath([prague,airport],'#dd6b49');L.circleMarker(prague,{radius:5,color:'#324830',fillOpacity:1}).bindTooltip('Praha',{permanent:true,direction:'left'}).addTo(journeyGroup);L.circleMarker(airport,{radius:5,color:'#174d70',fillOpacity:1}).bindTooltip('Skiathos',{permanent:true,direction:'right'}).addTo(journeyGroup);animateMarker(prague,airport,'✈️',1800)}
+ if(i===0){jmap.stop();fitFlight();}else if(reduced)jmap.setView(s.center,s.zoom,{animate:false});else jmap.flyTo(s.center,s.zoom,{duration:.8});
+ if(i===0){linePath([prague,airport],'#dd6b49');L.circleMarker(prague,{radius:5,color:'#324830',fillOpacity:1}).bindTooltip('Praha',{permanent:true,direction:'top'}).addTo(journeyGroup);L.circleMarker(airport,{radius:5,color:'#174d70',fillOpacity:1}).bindTooltip('Skiathos',{permanent:true,direction:'bottom'}).addTo(journeyGroup);animateMarker(prague,airport,'✈️',1800)}
  if(i===1){[[airport,'Skiathos'],[[39.12,23.73],'Skopelos'],[[39.16,23.9],'Alonissos']].forEach(([pos,name])=>L.circleMarker(pos,{radius:5,color:'#174d70',fillOpacity:1}).bindTooltip(name,{permanent:true,direction:'top'}).addTo(journeyGroup))}
  if(i===2||i===3){L.marker(airport,{icon:icon('sight',i===2?'✈':'🚗')}).bindTooltip('Letiště JSI',{permanent:true,direction:'top'}).addTo(journeyGroup)}
  if(i===4){linePath([airport,town],'#dd6b49');L.marker(town,{icon:icon('sight','⌂')}).bindTooltip('Město Skiathos',{permanent:true,direction:'top'}).addTo(journeyGroup);animateMarker(airport,town,'🚗',1200)}
@@ -394,7 +404,7 @@ function showPlaces(filter){
  if(explore&&selected.length){const bounds=L.latLngBounds(selected.map(p=>p.pos));explore.fitBounds(bounds,{padding:[25,25],maxZoom:13,animate:!reduced})}
 }
 if(window.L){
- jmap=mapBase('journey-map',{zoomControl:false,scrollWheelZoom:false,dragging:false,doubleClickZoom:false,touchZoom:false,keyboard:false,boxZoom:false,attributionControl:true});journeyGroup=L.layerGroup().addTo(jmap);
+ jmap=mapBase('journey-map',{zoomSnap:0.25,zoomControl:false,scrollWheelZoom:false,dragging:false,doubleClickZoom:false,touchZoom:false,keyboard:false,boxZoom:false,attributionControl:true});journeyGroup=L.layerGroup().addTo(jmap);
  explore=mapBase('explore-map',{scrollWheelZoom:false});layer=L.layerGroup().addTo(explore);
 }
 changeScene(0);
@@ -409,7 +419,7 @@ function observeScroll(){
   changeScene(best)
  });
 }
-window.addEventListener('scroll',observeScroll,{passive:true});window.addEventListener('resize',()=>{if(jmap)jmap.invalidateSize();if(explore)explore.invalidateSize();observeScroll()},{passive:true});
+window.addEventListener('scroll',observeScroll,{passive:true});window.addEventListener('resize',()=>{if(jmap){jmap.invalidateSize();if(sceneIndex===0)fitFlight();}if(explore)explore.invalidateSize();observeScroll()},{passive:true});
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>showPlaces(b.dataset.filter)));
 showPlaces('all');
 document.querySelectorAll('.photo img').forEach(img=>{const fail=()=>img.parentElement.classList.add('failed');img.addEventListener('error',fail);if(img.complete&&!img.naturalWidth)fail()});
