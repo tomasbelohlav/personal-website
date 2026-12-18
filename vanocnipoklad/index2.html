@@ -60,6 +60,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid curre
 .video-wrap .video-placeholder{height:100%;display:grid;place-content:center;padding:18px;color:var(--paper);font-weight:700}
 .house{width:min(100%,245px);height:auto;margin:22px auto 10px;display:block}
 .house-note{font-weight:700;margin:5px auto 8px;max-width:320px}
+.lost-toggle{display:inline-flex;align-items:center;justify-content:center;margin:10px auto 0;padding:9px 18px;font-weight:700;border:1px solid var(--green);border-radius:5px;background:transparent;color:var(--green);min-height:44px}
+.lost-panel{width:min(100%,390px);margin:12px auto 4px;padding:14px;background:rgba(246,244,233,.5);border-radius:7px}
+.lost-panel p{margin:0 0 9px}.lost-question{font-weight:700}
+.lost-panel .form{margin-top:5px}
+.lost-actions{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px auto 0}
+.lost-actions .action{width:min(100%,220px);min-height:44px}
+.lost-error{color:#324830;font-weight:700;font-size:13px;margin:8px auto 0}
 .collapse{margin-top:8px}
 .gif-area{margin:22px 0 16px;width:100%;min-height:145px;border-radius:5px;background:#e6eadd;color:var(--green);display:grid;place-content:center;overflow:hidden}
 .gif-area img,.gif-area video{display:block;width:100%;height:auto}.gif-area:has(video){min-height:0;display:block;aspect-ratio:9/5}
@@ -126,6 +133,10 @@ const CODE_HASHES = {
 const TITLES = {1:'První nápověda',2:'Druhá nápověda',3:'Další nápověda',4:'Indicie'};
 const HINTS = {2:'Kód zazní v první videonápovědě.',3:'Kód hledejte ve druhé videonápovědě.',4:'Indicie je tajenka křížovky v pokladu.'};
 const SAVE_KEY = 'vanocni-poklad:index2:v1';
+const LOST_KEY = SAVE_KEY+':lost-verified';
+let lostOpen=false;
+let lostVerified=false;
+try{lostVerified=localStorage.getItem(LOST_KEY)==='1';}catch{}
 const TOKENS = ['','m7w4','r9k2','t5n8'];
 const steps = document.querySelector('#steps');
 const guide = document.querySelector('#guide');
@@ -146,7 +157,8 @@ function readUrl(){
 let progress;
 const params=new URLSearchParams(location.search);
 if(params.get('reset')==='1'){
-  try{localStorage.removeItem(SAVE_KEY)}catch{}
+  try{localStorage.removeItem(SAVE_KEY);localStorage.removeItem(LOST_KEY)}catch{}
+  lostVerified=false;
   params.delete('reset');
   history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));
   progress=0;
@@ -172,6 +184,15 @@ function codeMarkup(n){
   const label=n===4?'Zadejte indicii':'Zadejte kód';
   return '<form class="form" data-form="'+n+'"><input aria-label="'+label+'" name="code" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="'+label+'" required><button class="action" type="submit">Odemknout</button></form><p class="status error" id="error-'+n+'" role="alert"'+(failed.has(n)?'':' hidden')+'>To ještě není správně. Zkuste to znovu.</p><button class="plain hint-button" type="button" data-hint="'+n+'" aria-expanded="'+revealedHints.has(n)+'">Kde najdu '+(n===4?'indicii':'kód')+'?</button><p class="hint" id="hint-'+n+'"'+(revealedHints.has(n)?'':' hidden')+'>'+HINTS[n]+'</p>';
 }
+function lostResults(){
+  return '<p class="lost-question">Hledejte u rybníku strom se třemi hnízdy.</p><div class="lost-actions"><a class="action" href="./rybnik-poklad.webp" target="_blank" rel="noopener">Fotka místa</a><a class="action" href="https://www.google.com/maps/search/?api=1&amp;query=49.3547222222%2C14.7097222222" target="_blank" rel="noopener">GPS místa</a></div>';
+}
+function lostQuestion(){
+  return '<p class="lost-question">Našli už jste na půdě další nápovědu?</p><p>Jaký je titulek na papíru?</p><form class="form" data-lost-form><input name="answer" aria-label="Titulek na papíru" placeholder="Zadejte titulek" autocapitalize="off" autocomplete="off" required><button class="action" type="submit">Otevřít nápovědu</button><p class="lost-error" id="lost-error" role="status" hidden>Titulek nesedí. Zkuste to znovu.</p></form>';
+}
+function lostMarkup(){
+  return '<button class="lost-toggle" type="button" data-lost-toggle aria-controls="lost-panel" aria-expanded="'+lostOpen+'">Ztratili jste se?</button><div class="lost-panel" id="lost-panel"'+(lostOpen?'':' hidden')+'>'+(lostVerified?lostResults():lostQuestion())+'</div>';
+}
 function render(){
   const activeVideos=new Map();
   steps.querySelectorAll('.video-wrap').forEach(el=>{
@@ -196,7 +217,7 @@ function render(){
       html+='<div class="completed-content">'+checkIcon+'<button type="button" class="plain" data-expand="'+n+'" aria-expanded="false">Zobrazit znovu</button></div>';
     }
     else {
-      html+=n<=2?videoMarkup(n):house+'<p class="house-note">Další nápovědu najdete nahoře.</p>';
+      html+=n<=2?videoMarkup(n):house+'<p class="house-note">Další nápovědu najdete nahoře.</p>'+lostMarkup();
       if(past)html+='<button type="button" class="plain collapse" data-expand="'+n+'" aria-expanded="true">Sbalit nápovědu</button>';
     }
     html+='</article>';
@@ -217,6 +238,19 @@ function render(){
   share.hidden=progress===0;
 }
 steps.addEventListener('submit',async e=>{
+  const lostForm=e.target.closest('[data-lost-form]');
+  if(lostForm){
+    e.preventDefault();
+    const input=lostForm.elements.answer,button=lostForm.querySelector('button'),error=lostForm.querySelector('#lost-error');
+    button.disabled=true;
+    let correct=false;
+    try{correct=await hash(input.value.replace(/\s+/g,' '))==='b72845f792aade02a33b8f88c55a21816ee90ff3390bdaadb1f33d0e144b272f';}
+    catch{error.textContent='Ověření není k dispozici. Otevřete stránku přes HTTPS.';error.hidden=false;button.disabled=false;return;}
+    if(!lostForm.isConnected)return;
+    if(!correct){error.hidden=false;input.setAttribute('aria-invalid','true');button.disabled=false;input.focus();input.select();return;}
+    lostVerified=true;try{localStorage.setItem(LOST_KEY,'1');}catch{}
+    const panel=document.querySelector('#lost-panel');panel.innerHTML=lostResults();panel.querySelector('a')?.focus({preventScroll:true});return;
+  }
   const form=e.target.closest('[data-form]');if(!form)return;
   e.preventDefault();
   const n=Number(form.dataset.form);
@@ -234,6 +268,10 @@ steps.addEventListener('submit',async e=>{
 });
 steps.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-lost-toggle')){
+    lostOpen=!lostOpen;document.querySelector('#lost-panel').hidden=!lostOpen;b.setAttribute('aria-expanded',String(lostOpen));
+    return;
+  }
   if(b.dataset.hint){
     const n=Number(b.dataset.hint);if(revealedHints.has(n))revealedHints.delete(n);else revealedHints.add(n);
     const open=revealedHints.has(n);document.querySelector('#hint-'+n).hidden=!open;b.setAttribute('aria-expanded',String(open));
