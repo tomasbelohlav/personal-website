@@ -424,7 +424,7 @@ function showPlaces(filter){
    marker.addTo(layer);markers.set(p.name,marker);
   }
  }
- if(explore&&selected.length){const bounds=L.latLngBounds(selected.map(p=>p.pos));explore.fitBounds(bounds,{padding:[25,25],maxZoom:13,animate:!reduced})}
+ if(explore&&selected.length){const bounds=L.latLngBounds(selected.map(p=>p.pos));const maxZoom=filter==='all'?Math.max(explore.getMinZoom(),Math.min(13,explore.getBoundsZoom(bounds,false,L.point(50,50)))-1):13;explore.fitBounds(bounds,{padding:[25,25],maxZoom,animate:!reduced})}
 }
 if(window.L){
  jmap=mapBase('journey-map',{zoomSnap:0.25,zoomControl:false,scrollWheelZoom:false,dragging:false,doubleClickZoom:false,touchZoom:false,keyboard:false,boxZoom:false,attributionControl:true});journeyGroup=L.layerGroup().addTo(jmap);
