@@ -73,8 +73,8 @@ img{display:block;width:100%;height:auto;object-fit:cover}
 .map-caption{background:var(--ink);color:var(--paper);padding:14px 16px;display:flex;align-items:center;gap:11px}
 .map-caption strong{flex:1;font-size:16px;line-height:1.3}
 .map-caption button{background:transparent;color:inherit;border:1px solid #ffffff65;border-radius:50%;width:40px;height:40px;font-size:21px}
-.story{display:grid;gap:12px;padding-bottom:15px}
-.scene{min-height:180px;padding:24px 18px;background:var(--soft);border-radius:10px;display:flex;flex-direction:column;justify-content:center;transition:background .3s ease}
+.story{display:grid;gap:18px;padding-bottom:36px}
+.scene{min-height:300px;padding:24px 18px;background:var(--soft);border-radius:10px;display:flex;flex-direction:column;justify-content:center;transition:background .3s ease}
 .scene.active{background:var(--gold)}
 .scene h3{font-size:clamp(23px,4vw,31px);color:var(--green)}
 .scene p{font-size:16px;margin-top:8px}
@@ -174,12 +174,12 @@ img{display:block;width:100%;height:auto;object-fit:cover}
 @media(min-width:700px){
  .wrap{width:min(100% - 64px,1060px)}.fact-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px}
  .journey{grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:24px}.journey-map-wrap{top:22px}
- .scene{min-height:220px}.feature-grid{grid-template-columns:1fr 1fr;gap:37px}
+ .scene{min-height:clamp(320px,47vh,460px)}.feature-grid{grid-template-columns:1fr 1fr;gap:37px}
  .cards,.food-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:23px;row-gap:32px}
  .wide-feature .photo{aspect-ratio:2/1}.island-list{grid-template-columns:repeat(4,minmax(0,1fr))}
  .dishes{grid-template-columns:1fr 1fr;column-gap:25px}.pin-list{grid-template-columns:1fr 1fr}
 }
-@media(max-width:699px){.journey-map-wrap{top:5px}.scene{min-height:210px}.journey-map-wrap .map{height:clamp(200px,37vh,320px)}.hero .credit{font-size:10px}.hero h1{font-size:clamp(66px,17vw,116px)}}
+@media(max-width:699px){.journey-map-wrap{top:5px}.scene{min-height:clamp(300px,48vh,420px)}.journey-map-wrap .map{height:clamp(200px,37vh,320px)}.hero .credit{font-size:10px}.hero h1{font-size:clamp(66px,17vw,116px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -228,7 +228,7 @@ img{display:block;width:100%;height:auto;object-fit:cover}
    <article class="scene" data-scene="5"><div class="scene-icon" aria-hidden="true">☀</div><h3>Každý den nové místo</h3><p>Na jihu písečné pláže, na severu skalnaté zátoky. A za obzorem další ostrovy.</p></article>
   </div>
  </div>
- <p class="map-note">Trasy jsou ilustrační; přesnou polohu apartmánu doplníme později.</p>
+ 
  <div class="sunmark" aria-hidden="true"><svg viewBox="0 0 112 66"><circle cx="85" cy="25" r="24" fill="#dd6b49"/><path d="M0 66 27 16 54 66Z" fill="#aabc77"/><path d="M35 66 62 32 91 66Z" fill="#496d70"/></svg></div>
 </section>
 <section class="history block" id="historie">
@@ -245,7 +245,7 @@ img{display:block;width:100%;height:auto;object-fit:cover}
  </div>
 </section>
 <section class="wrap block" id="plaze">
- <h2>Na každou pláž jiný den</h2><p class="lead">Na tak malém ostrově je neuvěřitelné množství pláží. Některé leží přímo pod borovicemi, jiné najdeme jen z paluby lodi.</p>
+ <h2>Na každý den jinou pláž</h2><p class="lead">Na tak malém ostrově je neuvěřitelné množství pláží. Některé leží přímo pod borovicemi, jiné najdeme jen z paluby lodi.</p>
  <article class="wide-feature"><figure><div class="photo"><img src="https://www.discovergreece.com/sites/default/files/styles/sc_1920x1000/public/2021-01/koukounaries_beach_blues_greens.jpg" alt="Zlatá pláž Koukounaries lemovaná borovicemi" loading="lazy"></div><figcaption class="credit">Foto: <a href="https://www.discovergreece.com/experiences/be-seduced-natural-charms-skiathos-koukounaries-beach">Discover Greece</a></figcaption></figure><h3>Koukounaries — ve stínu borovic</h3><p>Jemný písek, mělká voda a borovicový les u chráněné laguny Strofylia. Ideální místo na první rodinné koupání, s lehátky i vodními sporty.</p><div class="meta"><span>Autem</span><span>Písek</span><span>Občerstvení</span></div></article>
  <div class="cards">
   <article class="place-card"><figure><div class="photo"><img src="https://www.discovergreece.com/sites/default/files/styles/sc_735x500/public/2020-07/lalaria10.jpg" alt="Bílé skály a oblázky na pláži Lalaria" loading="lazy"></div><figcaption class="credit">Foto: <a href="https://www.discovergreece.com/experiences/boat-trip-skiathos-remote-and-wild-lalaria-beach">Discover Greece</a></figcaption></figure><h3>Lalaria — bílé útesy</h3><p>Kamenná brána, bílé oblázky a neskutečně modrá voda. Na pláž se dostaneme jen lodí, pokud dovolí počasí.</p><div class="meta"><span>Lodí</span><span>Oblázky</span><span>Vlastní voda</span></div></article>
@@ -374,17 +374,29 @@ function fitFlight(){
  if(!jmap)return;
  jmap.fitBounds(L.latLngBounds([prague,airport]),{padding:[46,32],maxZoom:6,animate:false});
 }
-function changeScene(i,scroll=false){
+let scrollLockUntil=0,hasEnteredJourney=false;
+function sceneFocusY(){return innerHeight*(innerWidth<700?.78:.48)}
+function changeScene(i,scroll=false,replay=false){
  i=Math.min(Math.max(0,i),scenes.length-1);
- if(i===sceneIndex&&!scroll)return;
+ if(i===sceneIndex&&!scroll&&!replay)return;
  sceneIndex=i;const s=scenes[i];document.querySelectorAll('.scene').forEach((el,k)=>el.classList.toggle('active',k===i));document.getElementById('scene-caption').textContent=s.label;document.getElementById('prev-scene').disabled=i===0;document.getElementById('next-scene').disabled=i===scenes.length-1;
- if(scroll)document.querySelector('[data-scene="'+i+'"]').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+ if(scroll){
+  const scene=document.querySelector('[data-scene="'+i+'"]');
+  const box=scene.getBoundingClientRect();
+  scrollLockUntil=performance.now()+1600;
+  window.scrollTo({top:Math.max(0,window.scrollY+box.top+box.height/2-sceneFocusY()),behavior:reduced?'instant':'smooth'});
+ }
  if(!jmap)return;cancelAnimationFrame(travelFrame);journeyGroup.clearLayers();
- if(i===0){jmap.stop();fitFlight();}else if(reduced)jmap.setView(s.center,s.zoom,{animate:false});else jmap.flyTo(s.center,s.zoom,{duration:.8});
- if(i===0){linePath([prague,airport],'#dd6b49');L.circleMarker(prague,{radius:5,color:'#324830',fillOpacity:1}).bindTooltip('Praha',{permanent:true,direction:'top'}).addTo(journeyGroup);L.circleMarker(airport,{radius:5,color:'#174d70',fillOpacity:1}).bindTooltip('Skiathos',{permanent:true,direction:'bottom'}).addTo(journeyGroup);animateMarker(prague,airport,'✈️',1800)}
+ jmap.stop();
+ if(i===0){fitFlight();}
+ else if(i===4){
+  const bounds=L.latLngBounds([airport,town]),options={padding:[46,32],maxZoom:15};
+  if(reduced)jmap.fitBounds(bounds,{...options,animate:false});else jmap.flyToBounds(bounds,{...options,duration:1.6});
+ }else if(reduced)jmap.setView(s.center,s.zoom,{animate:false});else jmap.flyTo(s.center,s.zoom,{duration:1.6});
+ if(i===0){linePath([prague,airport],'#dd6b49');L.circleMarker(prague,{radius:5,color:'#324830',fillOpacity:1}).bindTooltip('Praha',{permanent:true,direction:'top'}).addTo(journeyGroup);L.circleMarker(airport,{radius:5,color:'#174d70',fillOpacity:1}).bindTooltip('Skiathos',{permanent:true,direction:'bottom'}).addTo(journeyGroup);animateMarker(prague,airport,'✈️',3600)}
  if(i===1){[[airport,'Skiathos'],[[39.12,23.73],'Skopelos'],[[39.16,23.9],'Alonissos']].forEach(([pos,name])=>L.circleMarker(pos,{radius:5,color:'#174d70',fillOpacity:1}).bindTooltip(name,{permanent:true,direction:'top'}).addTo(journeyGroup))}
  if(i===2||i===3){L.marker(airport,{icon:icon('sight',i===2?'✈':'🚗')}).bindTooltip('Letiště JSI',{permanent:true,direction:'top'}).addTo(journeyGroup)}
- if(i===4){linePath([airport,town],'#dd6b49');L.marker(town,{icon:icon('sight','⌂')}).bindTooltip('Město Skiathos',{permanent:true,direction:'top'}).addTo(journeyGroup);animateMarker(airport,town,'🚗',1200)}
+ if(i===4){linePath([airport,town],'#dd6b49');L.marker(town,{icon:icon('sight','⌂')}).bindTooltip('Město Skiathos',{permanent:true,direction:'top'}).addTo(journeyGroup);animateMarker(airport,town,'🚗',2400)}
  if(i===5){places.filter(p=>p.cat==='beach').forEach(p=>L.marker(p.pos,{icon:icon('beach','●')}).addTo(journeyGroup));linePath([town,kouk],'#dd6b49');L.marker(town,{icon:icon('sight','⌂')}).addTo(journeyGroup)}
 }
 function openPlace(p){if(explore){const m=markers.get(p.name);if(m){explore.setView(p.pos,14,{animate:!reduced});m.openPopup();return}}window.open(mapQuery(p),'_blank','noopener')}
@@ -413,15 +425,21 @@ document.getElementById('next-scene').addEventListener('click',()=>changeScene(s
 let queued=false;const story=document.getElementById('story');
 function observeScroll(){
  if(queued)return;queued=true;requestAnimationFrame(()=>{
-  queued=false;const r=story.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-  const target=innerHeight*(innerWidth<700?.78:.48);let best=0,dist=Infinity;
+  queued=false;if(performance.now()<scrollLockUntil)return;
+  const r=story.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  const target=sceneFocusY();let best=0,dist=Infinity;
   document.querySelectorAll('.scene').forEach((el,i)=>{const a=el.getBoundingClientRect();const d=Math.abs(a.top+a.height/2-target);if(d<dist){dist=d;best=i}});
-  changeScene(best)
+  const firstVisit=!hasEnteredJourney;
+  hasEnteredJourney=true;
+  changeScene(best,false,firstVisit&&best===0);
  });
 }
-window.addEventListener('scroll',observeScroll,{passive:true});window.addEventListener('resize',()=>{if(jmap){jmap.invalidateSize();if(sceneIndex===0)fitFlight();}if(explore)explore.invalidateSize();observeScroll()},{passive:true});
+window.addEventListener('scroll',observeScroll,{passive:true});
+// Manual scrolling cancels the temporary arrow lock; programmatic events do not.
+for(const event of ['touchstart','wheel'])window.addEventListener(event,()=>{scrollLockUntil=0},{passive:true});window.addEventListener('resize',()=>{if(jmap){jmap.invalidateSize();if(sceneIndex===0)fitFlight();}if(explore)explore.invalidateSize();observeScroll()},{passive:true});
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>showPlaces(b.dataset.filter)));
 showPlaces('all');
+observeScroll();
 document.querySelectorAll('.photo img').forEach(img=>{const fail=()=>img.parentElement.classList.add('failed');img.addEventListener('error',fail);if(img.complete&&!img.naturalWidth)fail()});
 document.getElementById('play-video').addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/6LlOzL0Peeg?autoplay=1&playsinline=1';f.title='Skiathos – závěrečné video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;document.getElementById('movie').replaceChildren(f)});
 </script>
