@@ -71,6 +71,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid curre
 .guide p{margin:7px 0 16px}
 .guide-art{width:100%;height:auto;display:block;border-radius:7px}
 .guide .topics{font-weight:700;margin:17px auto 7px}
+.guide-link{margin-top:16px;width:100%}
 footer{padding:21px 0 0;display:flex;flex-direction:column;align-items:center}
 .share{font-weight:700;font-size:14px}
 .restart{margin-top:8px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
@@ -195,7 +196,7 @@ function render(){
   for(const [id,el] of activeVideos){const replacement=document.getElementById(id);if(replacement)replacement.replaceWith(el);}
   guide.hidden=progress!==3;
   if(progress===3){
-    guide.innerHTML='<h2 id="guide-title">Skiathos</h2><p>Váš průvodce ostrovem</p>'+guideArt+'<p class="topics">Historie · Místa · Moře · Jídlo</p><p>Mapa ostrova a fotografie</p><p class="status">Průvodce připravujeme.</p>';
+    guide.innerHTML='<h2 id="guide-title">Jedeme na Skiathos!</h2><p>Pro celé dobrodružství máme spoustu možností. Tak se podívejte do průvodce celým ostrovem.</p>'+guideArt+'<a class="action guide-link" href="./pruvodce.html">Přečíst průvodce</a>';
     if(CONTENT.gif){const img=document.createElement('img');img.src=CONTENT.gif;img.alt='Rodiče na výpravě';document.querySelector('#gif-area').replaceChildren(img);}
   }else{guide.replaceChildren();}
   share.hidden=progress===0;
