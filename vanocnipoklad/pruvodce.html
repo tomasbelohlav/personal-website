@@ -165,6 +165,10 @@ img{display:block;width:100%;height:auto;object-fit:cover}
 .movie button .play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);border-radius:50%;width:74px;height:74px;display:grid;place-items:center;background:var(--paper);color:var(--green);font-size:27px}
 .movie iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .movie-link{font-size:13px;display:inline-block;margin-top:14px}
+.pdf-download{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 24px;margin-top:30px;background:var(--gold);color:var(--green);font-weight:700;text-decoration:none;border-radius:100px}
+.pdf-download:hover{background:#fff0c8}
+.pdf-download svg{width:21px;height:21px;flex:none}
+.pdf-note{font-size:13px;margin:9px auto 0;color:var(--paper)}
 .last-line{font-size:clamp(26px,5vw,46px);line-height:1.2;font-weight:700;letter-spacing:-.035em;margin:40px auto 0;max-width:700px}
 .footer{padding:28px 0 45px;font-size:13px}
 .footer summary{font-weight:700;cursor:pointer}
@@ -186,7 +190,7 @@ img{display:block;width:100%;height:auto;object-fit:cover}
 <body>
 <header class="wrap masthead">
  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#f2be65"/><path d="M50 8 59 43 92 50 59 58 50 92 41 58 8 50 41 43Z" fill="#324830"/><circle cx="50" cy="50" r="5" fill="#f6f4e9"/></svg>Vánoční poklad</div>
- <a href="#mapa">Mapa ostrova ↗</a>
+ 
 </header>
 <main id="pruvodce">
 <section class="hero">
@@ -197,7 +201,7 @@ img{display:block;width:100%;height:auto;object-fit:cover}
 </section>
 <section class="wrap intro">
  <p>Malý řecký ostrov, na kterém se borovicové lesy potkávají s tyrkysovým mořem, bílé uličky vedou do přístavu a každý den můžeme objevit novou pláž. <strong>A letos ho objevíme společně.</strong></p>
- <nav class="jump" aria-label="Obsah průvodce"><a href="#cesta">Naše cesta</a><a href="#historie">Příběh ostrova</a><a href="#plaze">Pláže</a><a href="#vylety">Výlety</a><a href="#jidlo">Jídlo</a><a href="#skopelos">Za obzor</a></nav>
+ <nav class="jump" aria-label="Obsah průvodce"><a href="#cesta">Naše cesta</a><a href="#historie">Příběh ostrova</a><a href="#plaze">Pláže</a><a href="#vylety">Výlety</a><a href="#jidlo">Jídlo</a><a href="#skopelos">Za obzor</a><a href="#mapa">Mapa ostrova</a></nav>
 </section>
 <section class="facts">
  <div class="wrap"><h2>Naše dobrodružství v číslech</h2>
@@ -299,7 +303,9 @@ img{display:block;width:100%;height:auto;object-fit:cover}
  <div class="wrap"><h2>Tak co, těšíte se?</h2><p class="lead">Ještě jeden pohled na ostrov, na kterém nás čeká společné dobrodružství.</p>
  <div class="movie" id="movie"><iframe src="https://www.youtube-nocookie.com/embed/6LlOzL0Peeg?playsinline=1" title="Skiathos – závěrečné video" loading="eager" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
  <a class="movie-link" href="https://www.youtube.com/watch?v=6LlOzL0Peeg" target="_blank" rel="noopener">Otevřít video na YouTube ↗</a>
- <p class="last-line">Nejhezčí na téhle dovolené bude, že ji zažijeme společně.</p></div>
+ <p class="last-line">Nejhezčí na téhle dovolené bude, že ji zažijeme společně.</p>
+ <a class="pdf-download" href="./Skiathos_pruvodce.pdf" download="Skiathos_pruvodce.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Stáhnout průvodce v PDF</a>
+ <p class="pdf-note">Úsporná verze pro tisk · A4 · 5 stran</p></div>
 </section>
 </main>
 <footer class="wrap footer">
@@ -310,7 +316,7 @@ img{display:block;width:100%;height:auto;object-fit:cover}
   <li><a href="https://visitthessaly.gr/en/destinations/skiathos-cosmopolitan-charm">Visit Thessaly</a> · <a href="https://visit.skopelos.gr/en">Oficiální turistický web Skopelosu</a></li>
   <li><a href="https://www.ryanair.com/gb/en/flights/flights-from-prague-to-skiathos">Přímý let Praha–Skiathos</a> · <a href="https://seatemperature.info/june/skiathos-water-temperature.html">Červnové teploty</a> · <a href="https://mlines.gr/skiathos-to-skopelos-ferry/">Trajekt</a></li>
   <li>Fotografie jsou odkázány na zdrojové weby Discover Greece, Visit Thessaly a Wikimedia Commons, s kredity u snímků. Snímky z Wikimedia se zobrazují v upraveném výřezu.</li>
-  <li>Mapová data: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Značky jsou orientační.</li>
+  <li>Mapová data: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Fotomapa: Esri, Vantor, Earthstar Geographics and the GIS User Community. Značky jsou orientační.</li>
  </ul></details>
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -343,9 +349,14 @@ const places=[
 const mapQuery=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.query||p.name+' '+(p.cat==='trip'?'Greece':'Skiathos Greece'));
 const categories={beach:'Pláž',sight:'Místo',trip:'Výlet'};
 function icon(cat,label){return L.divIcon({className:'map-pin '+cat,html:'<span>'+label+'</span>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-15]})}
-function mapBase(id,options){
- const el=document.getElementById(id);el.replaceChildren();let m=L.map(el,options);
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m);return m
+function mapBase(id,options,satellite=false){
+ const el=document.getElementById(id);el.replaceChildren();const m=L.map(el,options);
+ const streets=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
+ if(!satellite){streets.addTo(m);return m}
+ const imagery=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community'});
+ imagery.addTo(m);L.control.layers({'Fotomapa':imagery,'Klasická mapa':streets},{},{position:'topright',collapsed:false}).addTo(m);
+ let loaded=0,errors=0;imagery.on('tileload',()=>loaded++);imagery.on('tileerror',()=>{if(++errors>=4&&!loaded&&m.hasLayer(imagery)){m.removeLayer(imagery);streets.addTo(m)}});
+ return m
 }
 const scenes=[
  {center:[45,19],zoom:5,label:'Praha → Skiathos · 1 420 km'},
@@ -417,7 +428,7 @@ function showPlaces(filter){
 }
 if(window.L){
  jmap=mapBase('journey-map',{zoomSnap:0.25,zoomControl:false,scrollWheelZoom:false,dragging:false,doubleClickZoom:false,touchZoom:false,keyboard:false,boxZoom:false,attributionControl:true});journeyGroup=L.layerGroup().addTo(jmap);
- explore=mapBase('explore-map',{scrollWheelZoom:false});layer=L.layerGroup().addTo(explore);
+ explore=mapBase('explore-map',{scrollWheelZoom:false},true);layer=L.layerGroup().addTo(explore);
 }
 changeScene(0);
 document.getElementById('prev-scene').addEventListener('click',()=>changeScene(sceneIndex-1,true));
