@@ -218,7 +218,7 @@ function render(){
       html+='<div class="completed-content">'+checkIcon+'<button type="button" class="plain" data-expand="'+n+'" aria-expanded="false">Zobrazit znovu</button></div>';
     }
     else {
-      html+=n<=2?videoMarkup(n):house+'<p class="house-note">Další nápovědu najdete nahoře.</p>'+lostMarkup();
+      html+=n<=2?videoMarkup(n):house+'<p class="house-note">Další nápovědu najdete na půdě.</p>'+lostMarkup();
       if(past)html+='<button type="button" class="plain collapse" data-expand="'+n+'" aria-expanded="true">Sbalit nápovědu</button>';
     }
     html+='</article>';
