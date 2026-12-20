@@ -241,8 +241,8 @@ function miniMarkup(){
   const collected=miniLetters(),displayed=miniSolved?'KOMPAS'.split(''):collected;
   const buttons=MINI_ITEMS.map(i=>{const seen=miniFound.includes(i.id);const label=i.name+(seen?(i.letter?' – nalezené písmeno '+i.letter:' – slepá stopa'):'');return '<button type="button" class="mini-hotspot'+(seen?' seen':'')+(seen&&!i.letter?' miss':'')+'" data-mini-item="'+i.id+'" aria-label="'+label+'" aria-pressed="'+seen+'" style="left:'+i.x+'%;top:'+i.y+'%;width:'+i.w+'%;height:'+i.h+'%"><span class="mark" aria-hidden="true">'+(seen?(i.letter||'×'):'')+'</span></button>';}).join('');
   const boxes=Array.from({length:6},(_,n)=>'<span class="mini-letter'+(displayed[n]?' filled':'')+'">'+(displayed[n]||'')+'</span>').join('');
-  const message=miniSolved?'Máte správný kód.':collected.length===6?'Máte všech šest písmen. Sestavte z nich tajné slovo!':miniMessage;
-  return '<div class="mini-game"><p>Pod obrázky se skrývá 6 písmen. Klikejte na obrázek, najděte je a sestavte z nich kód, který vás nasměruje dál.</p><div class="mini-scene"><img src="'+MINI_ART+'" alt="Krajina s předměty k prozkoumání" draggable="false">'+buttons+'</div><div class="mini-feedback" id="mini-feedback" role="status" aria-live="polite">'+message+'</div><div class="mini-letters" id="mini-letters" aria-label="Nalezená písmena">'+boxes+'</div><p class="mini-counter" id="mini-counter">'+collected.length+' / 6 písmen</p><form class="form mini-form" data-mini-form'+(collected.length===6&&!miniSolved?'':' hidden')+'><p>Jaké slovo vznikne z nalezených písmen?</p><input name="mini-code" aria-label="Tajné slovo" placeholder="Zadejte kód" autocomplete="off" autocapitalize="off" spellcheck="false" required><button class="action" type="submit">Ověřit kód</button><p class="mini-error" role="alert" hidden>Myšlenka správná, provedení poněkud nešťastné. Zkuste to znovu.</p></form><button class="action mini-next" type="button" data-mini-next'+(miniSolved?'':' hidden')+'>Správně! Opište kód do dalšího kroku.</button></div>';
+  const message=miniSolved?'Máte správný kód.':collected.length===6?'':miniMessage;
+  return '<div class="mini-game"><p>Pod obrázky se skrývá 6 písmen. Klikejte na obrázek, najděte je a sestavte z nich kód, který vás nasměruje dál – zadejte ho níže!</p><div class="mini-scene"><img src="'+MINI_ART+'" alt="Krajina s předměty k prozkoumání" draggable="false">'+buttons+'</div><div class="mini-feedback" id="mini-feedback" role="status" aria-live="polite">'+message+'</div><div class="mini-letters" id="mini-letters" aria-label="Nalezená písmena">'+boxes+'</div><p class="mini-counter" id="mini-counter">'+collected.length+'/6 písmen</p><form class="form mini-form" data-mini-form'+(collected.length===6&&!miniSolved?'':' hidden')+'><p>Jaké slovo vznikne z nalezených písmen?</p><input name="mini-code" aria-label="Tajné slovo" placeholder="Zadejte kód" autocomplete="off" autocapitalize="off" spellcheck="false" required><button class="action" type="submit">Ověřit kód</button><p class="mini-error" role="alert" hidden>Myšlenka správná, provedení poněkud nešťastné. Zkuste to znovu.</p></form><button class="action mini-next" type="button" data-mini-next'+(miniSolved?'':' hidden')+'>Správně! Opište kód do dalšího kroku.</button></div>';
 }
 function updateMini(){
   const game=steps.querySelector('.mini-game');if(!game)return;
@@ -254,7 +254,7 @@ function updateMini(){
     button.querySelector('.mark').textContent=seen?(i.letter||'×'):'';
   }
   game.querySelectorAll('.mini-letter').forEach((el,n)=>{el.textContent=displayed[n]||'';el.classList.toggle('filled',!!displayed[n]);});
-  game.querySelector('#mini-counter').textContent=collected.length+' / 6 písmen';
+  game.querySelector('#mini-counter').textContent=collected.length+'/6 písmen';
   game.querySelector('#mini-feedback').textContent=miniMessage;
   game.querySelector('[data-mini-form]').hidden=collected.length!==6||miniSolved;
   game.querySelector('[data-mini-next]').hidden=!miniSolved;
@@ -350,7 +350,7 @@ steps.addEventListener('click',e=>{
     const duplicate=i.letter&&miniLetters().includes(i.letter);
     miniFound.push(i.id);saveMini();
     miniMessage=i.letter?(duplicate?'Písmeno '+i.letter+' už máte.':'Naše výprava zaznamenala dílčí úspěch. Našli jste písmeno '+i.letter+'!'):'I toto je výsledek bádání. Víme, že tady nic není.';
-    if(miniLetters().length===6&&!miniSolved&&!duplicate&&i.letter)miniMessage='Máte všech šest písmen. Sestavte z nich tajné slovo!';
+    if(miniLetters().length===6&&!miniSolved&&!duplicate&&i.letter)miniMessage='';
     updateMini();return;
   }
   if(b.hasAttribute('data-mini-next')){
