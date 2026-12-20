@@ -206,7 +206,17 @@ if(params.get('reset')==='1'){
   params.delete('reset');
   history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));
   progress=0;
-}else{progress=Math.max(readSaved(),readUrl());}
+ }else{
+  progress=Math.max(readSaved(),readUrl());
+  if(progress===1&&miniSolved)progress=2;
+  if(progress>=2&&!miniSolved){
+    for(const id of ['key','eagle','map','paddle','bus','sun']){
+      const item=MINI_ITEMS.find(i=>i.id===id);
+      if(!miniLetters().includes(item.letter))miniFound.push(id);
+    }
+    miniSolved=true;saveMini();
+  }
+}
 function save(){try{localStorage.setItem(SAVE_KEY,String(progress));}catch{}}
 save();
 function normalize(value){return value.trim().normalize('NFC').toLocaleLowerCase('cs');}
@@ -227,6 +237,7 @@ function videoMarkup(n){
   return '<div class="video-wrap" id="video-'+n+'"><button type="button" data-play="'+n+'" aria-label="Přehrát videonápovědu">'+poster+playIcon+'<span class="video-label">YouTube · 9:16</span></button></div>';
 }
 function codeMarkup(n){
+  if(n===3)return '<button class="plain hint-button" type="button" data-hint="3" aria-expanded="'+revealedHints.has(3)+'">Jak odemknout tuhle nápovědu?</button><p class="hint" id="hint-3"'+(revealedHints.has(3)?'':' hidden')+'>Najděte šest písmen ve druhé nápovědě a sestavte z nich správné slovo.</p>';
   const label=n===4?'Zadejte indicii':'Zadejte kód';
   return '<form class="form" data-form="'+n+'"><input aria-label="'+label+'" name="code" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="'+label+'" required><button class="action" type="submit">Odemknout</button></form><p class="status error" id="error-'+n+'" role="alert"'+(failed.has(n)?'':' hidden')+'>Myšlenka správná, provedení poněkud nešťastné. Zkuste to znovu.</p><button class="plain hint-button" type="button" data-hint="'+n+'" aria-expanded="'+revealedHints.has(n)+'">Kde najdu '+(n===4?'indicii':'kód')+'?</button><p class="hint" id="hint-'+n+'"'+(revealedHints.has(n)?'':' hidden')+'>'+HINTS[n]+'</p>';
 }
@@ -246,7 +257,7 @@ function miniMarkup(){
   const buttons=MINI_ITEMS.map(i=>{const seen=miniFound.includes(i.id);const label=i.name+(seen?(i.letter?' – nalezené písmeno '+i.letter:' – slepá stopa'):'');return '<button type="button" class="mini-hotspot'+(seen?' seen':'')+(seen&&!i.letter?' miss':'')+'" data-mini-item="'+i.id+'" aria-label="'+label+'" aria-pressed="'+seen+'" style="left:'+i.x+'%;top:'+i.y+'%;width:'+i.w+'%;height:'+i.h+'%"><span class="mark" aria-hidden="true">'+(seen?(i.letter||'×'):'')+'</span></button>';}).join('');
   const boxes=Array.from({length:6},(_,n)=>'<span class="mini-letter'+(displayed[n]?' filled':'')+'">'+(displayed[n]||'')+'</span>').join('');
   const message=miniSolved?'Máte správný kód.':collected.length===6?'':miniMessage;
-  return '<div class="mini-game"><p>Pod obrázky se skrývá 6 písmen. Klikejte na obrázek, najděte je a sestavte z nich kód, který vás nasměruje dál.</p><div class="mini-scene"><img src="'+MINI_ART+'" alt="Krajina s předměty k prozkoumání" draggable="false">'+buttons+'</div><div class="mini-feedback" id="mini-feedback" role="status" aria-live="polite">'+message+'</div><div class="mini-letters" id="mini-letters" aria-label="Nalezená písmena">'+boxes+'</div><p class="mini-counter" id="mini-counter">'+miniCounter(collected.length)+'</p><form class="form mini-form" data-mini-form'+(collected.length===6&&!miniSolved?'':' hidden')+'><p>Jaké slovo vznikne z nalezených písmen?</p><input name="mini-code" aria-label="Tajné slovo" placeholder="Zadejte kód" autocomplete="off" autocapitalize="off" spellcheck="false" required><button class="action" type="submit">Ověřit kód</button><p class="mini-error" role="alert" hidden>Myšlenka správná, provedení poněkud nešťastné. Zkuste to znovu.</p></form><button class="action mini-next" type="button" data-mini-next'+(miniSolved?'':' hidden')+'>Správně! Opište kód do dalšího kroku.</button></div>';
+  return '<div class="mini-game"><p>Pod obrázky se skrývá 6 písmen. Klikejte na obrázek, najděte je a sestavte z nich kód, který vás nasměruje dál.</p><div class="mini-scene"><img src="'+MINI_ART+'" alt="Krajina s předměty k prozkoumání" draggable="false">'+buttons+'</div><div class="mini-feedback" id="mini-feedback" role="status" aria-live="polite">'+message+'</div><div class="mini-letters" id="mini-letters" aria-label="Nalezená písmena">'+boxes+'</div><p class="mini-counter" id="mini-counter">'+miniCounter(collected.length)+'</p><form class="form mini-form" data-mini-form'+(collected.length===6&&!miniSolved?'':' hidden')+'><p>Jaké slovo vznikne z nalezených písmen?</p><input name="mini-code" aria-label="Tajné slovo" placeholder="Zadejte kód" autocomplete="off" autocapitalize="off" spellcheck="false" required><button class="action" type="submit">Ověřit kód</button><p class="mini-error" role="alert" hidden>Myšlenka správná, provedení poněkud nešťastné. Zkuste to znovu.</p></form><button class="action mini-next" type="button" data-mini-next'+(miniSolved?'':' hidden')+'>Správně! Pokračujte k další nápovědě.</button></div>';
 }
 function updateMini(){
   const game=steps.querySelector('.mini-game');if(!game)return;
@@ -315,7 +326,9 @@ steps.addEventListener('submit',async e=>{
     let correct=false;try{correct=await hash(input.value)===CODE_HASHES[3];}catch{error.textContent='Ověření není k dispozici. Otevřete stránku přes HTTPS.';error.hidden=false;button.disabled=false;return;}
     if(!miniForm.isConnected)return;
     if(!correct){error.hidden=false;button.disabled=false;input.focus();input.select();return;}
-    miniSolved=true;miniMessage='Máte správný kód.';saveMini();updateMini();steps.querySelector('[data-mini-next]')?.focus({preventScroll:true});return;
+    miniSolved=true;miniMessage='Máte správný kód.';saveMini();
+    progress=Math.max(progress,2);expanded.clear();expanded.add(2);revealedHints.delete(3);save();render();
+    steps.querySelector('[data-mini-next]')?.focus({preventScroll:true});return;
   }
   const lostForm=e.target.closest('[data-lost-form]');
   if(lostForm){
@@ -333,7 +346,7 @@ steps.addEventListener('submit',async e=>{
   const form=e.target.closest('[data-form]');if(!form)return;
   e.preventDefault();
   const n=Number(form.dataset.form);
-  if(n!==progress+2)return;
+  if(n===3||n!==progress+2)return;
   const input=form.elements.code;
   const button=form.querySelector('button');
   button.disabled=true;
