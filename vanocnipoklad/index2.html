@@ -84,7 +84,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid curre
 .lost-toggle{display:inline-flex;align-items:center;justify-content:center;margin:10px auto 0;padding:9px 18px;font-weight:700;border:1px solid var(--green);border-radius:5px;background:transparent;color:var(--green);min-height:44px}
 .lost-panel{width:min(100%,390px);margin:12px auto 4px;padding:14px;background:rgba(246,244,233,.5);border-radius:7px}
 .lost-panel p{margin:0 0 9px}.lost-question{font-weight:700}
-.lost-panel .form{margin-top:5px}.lost-hideout{margin:8px auto 16px}
+.lost-panel .form{margin-top:5px}.lost-actions.lost-hideout{margin:8px auto 24px}
 .lost-actions{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px auto 0}
 .lost-actions .action{width:min(100%,220px);min-height:44px}
 .lost-photo{margin:4px auto;width:100%;border-radius:7px;overflow:hidden}.lost-photo img{width:100%;height:auto;display:block}
@@ -240,7 +240,7 @@ function lostQuestion(){
 function lostMarkup(){
   return '<button class="lost-toggle" type="button" data-lost-toggle aria-controls="lost-panel" aria-expanded="'+lostOpen+'">Ztratili jste se?</button><div class="lost-panel" id="lost-panel"'+(lostOpen?'':' hidden')+'>'+(lostVerified?lostResults():lostQuestion())+'</div>';
 }
-function miniCounter(n){return n===6&&!miniSolved?'6/6 písmen. Sestavte kód. Zadejte ho níže!':n+'/6 písmen';}
+function miniCounter(n){return n===6&&!miniSolved?'Máte všechna písmena. Sestavte z nich slovo a zadejte ho níže.':n+'/6 písmen';}
 function miniMarkup(){
   const collected=miniLetters(),displayed=miniSolved?'KOMPAS'.split(''):collected;
   const buttons=MINI_ITEMS.map(i=>{const seen=miniFound.includes(i.id);const label=i.name+(seen?(i.letter?' – nalezené písmeno '+i.letter:' – slepá stopa'):'');return '<button type="button" class="mini-hotspot'+(seen?' seen':'')+(seen&&!i.letter?' miss':'')+'" data-mini-item="'+i.id+'" aria-label="'+label+'" aria-pressed="'+seen+'" style="left:'+i.x+'%;top:'+i.y+'%;width:'+i.w+'%;height:'+i.h+'%"><span class="mark" aria-hidden="true">'+(seen?(i.letter||'×'):'')+'</span></button>';}).join('');
