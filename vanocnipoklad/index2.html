@@ -307,7 +307,7 @@ function render(){
   for(const [id,el] of activeVideos){const replacement=document.getElementById(id);if(replacement)replacement.replaceWith(el);}
   guide.hidden=progress!==3;
   if(progress===3){
-    guide.innerHTML='<h2 id="guide-title">Jedeme na Skiathos!</h2><p>Pro celé dobrodružství máme spoustu možností. Tak se podívejte do průvodce celým ostrovem.</p>'+guideArt+'<a class="action guide-link" href="./pruvodce.html" target="_blank" rel="noopener">Přečíst průvodce</a>';
+    guide.innerHTML='<h2 id="guide-title">Jedeme na Skiathos!</h2><p>Pro celé dobrodružství máme spoustu možností. Tak se podívejte do průvodce celým ostrovem.</p><a class="action guide-link" href="./pruvodce.html" target="_blank" rel="noopener">Přečíst průvodce</a>'+guideArt;
     if(CONTENT.gif){
       const area=document.querySelector('#gif-area');
       const video=document.createElement('video');video.muted=true;video.defaultMuted=true;video.playsInline=true;video.autoplay=true;video.loop=true;video.preload='auto';video.setAttribute('aria-label','Rodinné dobrodružství na Skiathosu');
