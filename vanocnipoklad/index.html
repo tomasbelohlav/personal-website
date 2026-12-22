@@ -51,6 +51,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid curre
 .hint-button{margin-top:5px;font-weight:700;font-size:12px;padding:7px;min-height:44px}
 .hint,.status{font-size:14px;max-width:300px;margin:3px auto 0}
 .error{font-weight:700}
+.action.first-play{margin:auto;min-width:158px;gap:10px;background:var(--paper);color:var(--green)}
+.first-play svg{width:15px;height:16px;fill:currentColor}
 .video-wrap{width:min(100%,300px);margin:23px auto 3px;aspect-ratio:9/16;position:relative;border-radius:6px;overflow:hidden;background:#233b37}
 .video-wrap button{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:var(--paper);padding:0}
 .video-wrap .poster{width:100%;height:100%;display:block}
@@ -201,16 +203,20 @@ function readUrl(){
   const token=new URLSearchParams(location.hash.slice(1)).get('p');
   return Math.max(0,TOKENS.indexOf(token));
 }
+const PLAY_KEY=SAVE_KEY+':played';
+let firstPlayed=false;
 let progress;
 const params=new URLSearchParams(location.search);
 if(params.get('reset')==='1'){
-  try{localStorage.removeItem(SAVE_KEY);localStorage.removeItem(LOST_KEY);localStorage.removeItem(MINI_KEY)}catch{}
+  try{localStorage.removeItem(PLAY_KEY);localStorage.removeItem(SAVE_KEY);localStorage.removeItem(LOST_KEY);localStorage.removeItem(MINI_KEY)}catch{}
   lostVerified=false;miniFound=[];miniSolved=false;
   params.delete('reset');
   history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));
   progress=0;
  }else{
   progress=Math.max(readSaved(),readUrl());
+  try{firstPlayed=localStorage.getItem(PLAY_KEY)==='1';}catch{}
+  if(progress>0)firstPlayed=true;
   if(progress===1&&miniSolved)progress=2;
   if(progress>=2&&!miniSolved){
     for(const id of ['key','eagle','map','paddle','bus','sun']){
@@ -234,9 +240,10 @@ const poster='<svg class="poster" viewBox="0 0 180 320" aria-hidden="true"><path
 const playIcon='<svg class="play-icon" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#f6f4e9"/><path d="M23 17 43 30 23 43Z" fill="#324830"/></svg>';
 const house='<svg class="house" viewBox="0 0 200 190" role="img" aria-label="Dům se dvěma patry a křížkem na půdě"><path fill="#324830" d="M0 67 100 0 200 67h-24v121H24V67Z"/><path d="M24 128h152" stroke="#aabc77" stroke-width="2"/><g fill="#f6f4e9"><rect x="51" y="79" width="25" height="29" rx="1"/><rect x="124" y="79" width="25" height="29" rx="1"/><rect x="51" y="140" width="25" height="29" rx="1"/><rect x="124" y="140" width="25" height="29" rx="1"/></g><rect x="90" y="146" width="20" height="42" rx="1" fill="#879d62"/><path d="m89 34 22 22m0-22L89 56" stroke="#dd6b49" stroke-width="6"/></svg>';
 const guideArt='<a class="guide-photo" href="./pruvodce.html" target="_blank" rel="noopener" aria-label="Přečíst průvodce Skiathosem"><svg class="guide-plane" viewBox="0 0 48 48" aria-hidden="true"><path fill="#174d70" d="M43 7c2 2 0 5-2 7L30 25l5 13-4 4-9-11-7 6 1 5-3 3-5-8-8-5 3-3 5 1 6-7L3 14l4-4 13 5L31 4c3-3 8-2 12 3z"/><path fill="#f2be65" d="M32 6c3-2 6-1 8 1l-5 5-4-4z"/></svg><img class="guide-art" src="https://www.discovergreece.com/sites/default/files/styles/sc_1920x1000/public/2021-11/bourtzi_skiathos.jpg" alt="Město Skiathos, přístav a poloostrov Bourtzi"></a>';
-function videoMarkup(n){
+function videoMarkup(n,autoplay){
+  if(!firstPlayed)return '<button type="button" class="action first-play" data-first-play><svg aria-hidden="true" viewBox="0 0 15 16"><path d="M1 0L15 8 1 16Z"/></svg>Přehrát</button>';
   const id=CONTENT.youtube[n];
-  if(id&&/^[\w-]{11}$/.test(id))return '<div class="video-wrap" id="video-'+n+'"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0" title="První videonápověda" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
+  if(id&&/^[\w-]{11}$/.test(id))return '<div class="video-wrap" id="video-'+n+'"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0'+(autoplay?'&autoplay=1':'')+'" title="První videonápověda" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
   return '<div class="video-wrap" id="video-'+n+'"><button type="button" data-play="'+n+'" aria-label="Přehrát videonápovědu">'+poster+playIcon+'<span class="video-label">YouTube · 9:16</span></button></div>';
 }
 function codeMarkup(n){
@@ -277,14 +284,14 @@ function updateMini(){
   game.querySelector('[data-mini-form]').hidden=collected.length!==6||miniSolved;
   game.querySelector('[data-mini-next]').hidden=!miniSolved;
 }
-function render(){
+function render(autoplay=false){
   const activeVideos=new Map();
   steps.querySelectorAll('.video-wrap').forEach(el=>{
     if(el.querySelector('iframe')||el.querySelector('.video-placeholder'))activeVideos.set(el.id,el);
   });
   let html='';
   for(let n=1;n<=4;n++){
-    const isLocked=n>progress+2;
+    const isLocked=n>progress+2||(!firstPlayed&&n===2);
     const available=n===progress+2;
     const final=n===4&&progress===3;
     const past=n<progress+1;
@@ -301,7 +308,7 @@ function render(){
       html+='<div class="completed-content">'+checkIcon+'<button type="button" class="plain" data-expand="'+n+'" aria-expanded="false">Zobrazit znovu</button></div>';
     }
     else {
-      html+=n===1?videoMarkup(n):n===2?miniMarkup():house+'<p class="house-note">Další nápovědu najdete na půdě.</p>'+lostMarkup();
+      html+=n===1?videoMarkup(n,autoplay):n===2?miniMarkup():house+'<p class="house-note">Další nápovědu najdete na půdě.</p>'+lostMarkup();
       if(past)html+='<button type="button" class="plain collapse" data-expand="'+n+'" aria-expanded="true">Sbalit nápovědu</button>';
     }
     html+='</article>';
@@ -366,6 +373,15 @@ steps.addEventListener('submit',async e=>{
 });
 steps.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-first-play')){
+    firstPlayed=true;
+    try{localStorage.setItem(PLAY_KEY,'1');}catch{}
+    render(true);
+    const player=document.getElementById('video-1');
+    player?.querySelector('iframe')?.focus({preventScroll:true});
+    player?.scrollIntoView({block:'nearest',behavior:'smooth'});
+    return;
+  }
   if(b.hasAttribute('data-mini-item')){
     if(progress<1)return;
     const i=MINI_ITEMS.find(item=>item.id===b.dataset.miniItem);if(!i)return;
@@ -447,6 +463,7 @@ render();
 (() => {
  const endpoint='https://docs.google.com/forms/d/e/1FAIpQLSc4quoK-HcP472XS7BxLdl8OHj41wYDWwoU_hv2-LIIiGuNew/formResponse';
  const labels={
+  "play": "1. Přehrát první nápovědu",
   "start": "1. Otevření hry",
   "again": "1. Hra spuštěna znovu",
   "first": "2. Správný kód z videa",
@@ -524,7 +541,8 @@ render();
    const b=e.target.closest('button,a,.gif-area video');
    if(!b)return;
    const d=b.dataset, toggle=b.getAttribute('aria-expanded')==='true'?'close':'open';
-   if(d.miniItem){
+   if('firstPlay' in d)log('play');
+   else if(d.miniItem){
      const item=MINI_ITEMS.find(i=>i.id===d.miniItem);
      const letters=miniLetters();
      log(d.miniItem,letters.length+Number(!!item?.letter&&!letters.includes(item.letter)));
