@@ -443,5 +443,122 @@ document.querySelector('#restart').addEventListener('click',()=>{
 });
 render();
 </script>
+<script>
+(() => {
+ const endpoint='https://docs.google.com/forms/d/e/1FAIpQLSc4quoK-HcP472XS7BxLdl8OHj41wYDWwoU_hv2-LIIiGuNew/formResponse';
+ const labels={
+  "start": "1. Otevření hry",
+  "again": "1. Hra spuštěna znovu",
+  "first": "2. Správný kód z videa",
+  "word": "2. Správné slovo, otevřen krok 3",
+  "paper": "3. Správný titulek mapy",
+  "won": "4. Poklad nalezen",
+  "next": "2. Pokračovat k další nápovědě",
+  "ticket": "4. Zobrazení letenky",
+  "wallet": "4. Kliknutí na letenku pro Peněženku",
+  "guide": "4. Průvodce přes tlačítko",
+  "photo": "4. Průvodce přes fotku",
+  "film": "4. Kliknutí na rodinné video",
+  "wrongWord": "2. Chybné slovo",
+  "wrongMap": "3. Chybný titulek mapy",
+  "wrong2": "2. Chybný kód z videa",
+  "wrong4": "4. Chybná indicie",
+  "check2": "2. Odemknout",
+  "check4": "4. Odemknout",
+  "checkWord": "2. Ověřit slovo",
+  "checkMap": "3. Ověřit titulek mapy",
+  "share1": "1. Sdílet postup",
+  "restart1": "1. Začít hledat znovu",
+  "resume1": "1. Načtení uloženého postupu",
+  "share2": "2. Sdílet postup",
+  "restart2": "2. Začít hledat znovu",
+  "resume2": "2. Načtení uloženého postupu",
+  "share3": "3. Sdílet postup",
+  "restart3": "3. Začít hledat znovu",
+  "resume3": "3. Načtení uloženého postupu",
+  "share4": "4. Sdílet postup",
+  "restart4": "4. Začít hledat znovu",
+  "resume4": "4. Načtení uloženého postupu",
+  "openhint2": "2. Otevření – Kde najdu kód?",
+  "closehint2": "2. Zavření – Kde najdu kód?",
+  "openhint3": "3. Otevření – Jak odemknout tuhle nápovědu?",
+  "closehint3": "3. Zavření – Jak odemknout tuhle nápovědu?",
+  "openhint4": "4. Otevření – Kde najdu indicii?",
+  "closehint4": "4. Zavření – Kde najdu indicii?",
+  "openlost": "3. Otevření – Ztratili jste se?",
+  "closelost": "3. Zavření – Ztratili jste se?",
+  "opendesk": "3. Otevření – Fotka skrýše",
+  "closedesk": "3. Zavření – Fotka skrýše",
+  "openpond": "3. Otevření – Fotka místa",
+  "closepond": "3. Zavření – Fotka místa",
+  "openstep1": "1. Otevření – Krok 1",
+  "closestep1": "1. Zavření – Krok 1",
+  "openstep2": "2. Otevření – Krok 2",
+  "closestep2": "2. Zavření – Krok 2",
+  "openstep3": "3. Otevření – Krok 3",
+  "closestep3": "3. Zavření – Krok 3",
+  "binoculars": "2. Dalekohled",
+  "eagle": "2. Orel",
+  "umbrella": "2. Deštník",
+  "key": "2. Klíč",
+  "map": "2. Mapa",
+  "bus": "2. Autobus",
+  "backpack": "2. Batoh",
+  "paddle": "2. Pádlo",
+  "flashlight": "2. Svítilna",
+  "mug": "2. Hrnek",
+  "sun": "2. Slunce",
+  "houses": "2. Domy",
+  "path": "2. Cesta",
+  "tree": "2. Strom"
+};
+ function log(event,count=''){
+   const label=labels[event];
+   if(!label)return;
+   setTimeout(()=>{
+     try{fetch(endpoint,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:new URLSearchParams({'entry.1966595224':label,...(count===''?{}:{'entry.776948890':String(count)})})}).catch(()=>{});}catch{}
+   },0);
+ }
+ const stage=()=>progress===0?1:progress+1;
+ document.addEventListener('click',e=>{
+   const b=e.target.closest('button,a,.gif-area video');
+   if(!b)return;
+   const d=b.dataset, toggle=b.getAttribute('aria-expanded')==='true'?'close':'open';
+   if(d.miniItem){
+     const item=MINI_ITEMS.find(i=>i.id===d.miniItem);
+     const letters=miniLetters();
+     log(d.miniItem,letters.length+Number(!!item?.letter&&!letters.includes(item.letter)));
+   }else if(d.hint)log(toggle+'hint'+d.hint);
+   else if(d.expand)log(toggle+'step'+d.expand);
+   else if('lostToggle' in d)log(toggle+'lost');
+   else if('hideoutPhoto' in d)log(toggle+'desk');
+   else if('lostPhoto' in d)log(toggle+'pond');
+   else if('miniNext' in d)log('next');
+   else if(b.id==='share'||b.id==='restart')log(b.id+stage());
+   else if(b.id==='wallet')log('ticket');
+   else if(b.id==='ticket-preview')log('wallet');
+   else if(b.matches('.guide-link'))log('guide');
+   else if(b.matches('.guide-photo'))log('photo');
+   else if(b.matches('video'))log('film');
+ },{capture:true,passive:true});
+ document.addEventListener('submit',e=>{
+   const f=e.target,d=f.dataset;
+   const key='miniForm' in d?'Word':'lostForm' in d?'Map':d.form;
+   if(!['Word','Map','2','4'].includes(key))return;
+   log('check'+key);
+   const button=f.querySelector('button');
+   const old=progress, verified=lostVerified;
+   const observer=new MutationObserver(()=>{
+     if(button.disabled&&f.isConnected)return;
+     observer.disconnect();
+     if(key==='Map'?(!verified&&lostVerified):progress>old)log({Map:'paper',Word:'word',2:'first',4:'won'}[key]);
+     else if(f.isConnected&&!button.disabled)log('wrong'+key);
+   });
+   observer.observe(steps,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+   setTimeout(()=>observer.disconnect(),10000);
+ },{capture:true,passive:true});
+ log(progress?'resume'+stage():'start');
+})();
+</script>
 </body>
 </html>
