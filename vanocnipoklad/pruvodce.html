@@ -112,6 +112,15 @@ img{display:block;width:100%;height:auto;object-fit:cover}
 .wide-feature{margin-top:28px}
 .wide-feature h3{margin-top:12px}
 .wide-feature p{margin-top:10px;max-width:730px}
+.favourites{margin-top:32px;padding:clamp(20px,4vw,36px);background:var(--soft);border-radius:10px;color:var(--green)}
+.favourites h3{font-size:clamp(25px,4vw,36px)}
+.favourites p{margin:10px 0 0;font-size:17px;line-height:1.55}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px 26px;margin-top:12px}
+#oblibena .picks{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.picks strong{display:block;font-size:19px;margin-bottom:4px}
+.favourites a,.place-card p a{font-weight:700;color:var(--ink);text-decoration:underline}
+.map-pin.food span{background:#904332}
+.map-pin.food{background:transparent}
 .note-box{background:var(--gold);padding:24px;border-radius:9px;margin-top:25px}
 .note-box h3{color:var(--green)}
 .note-box p{font-size:16px;margin-top:10px}
@@ -257,14 +266,24 @@ img{display:block;width:100%;height:auto;object-fit:cover}
   <article class="place-card"><figure><div class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Agia_Eleni_Beach_Skiathos.jpg/960px-Agia_Eleni_Beach_Skiathos.jpg" alt="Pláž Agia Eleni" loading="lazy"></div><figcaption class="credit"><a href="https://commons.wikimedia.org/wiki/File:Agia_Eleni_Beach_Skiathos.jpg">Vogler / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure><h3>Agia Eleni — za západem slunce</h3><p>Na západním konci ostrova si užijeme odpolední koupání a poslední sluneční paprsky nad mořem.</p><div class="meta"><span>Autem</span><span>Písek</span><span>Západ slunce</span></div></article>
   <article class="place-card"><figure><div class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Aerial_view_of_Megali_Ammos_Beach,_Skiathos,_Greece_(51694922032).jpg/960px-Aerial_view_of_Megali_Ammos_Beach,_Skiathos,_Greece_(51694922032).jpg" alt="Letecký pohled na Megali Ammos" loading="lazy"></div><figcaption class="credit"><a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Megali_Ammos_Beach,_Skiathos,_Greece_(51694922032).jpg">dronepicr / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure><h3>Megali Ammos — moře za rohem</h3><p>Dlouhá pláž nedaleko města. Můžeme se tu zastavit i bez auta, třeba na ranní koupání nebo oběd u vody.</p><div class="meta"><span>Pěšky z města</span><span>Písek</span><span>Taverny</span></div></article>
  </div>
- <aside class="note-box"><h3>A co ještě?</h3><p>Vromolimnos pro vodní sporty, Banana Beach pro živější atmosféru, Aselinos pro přírodnější pobřeží a Tsougria pro malý lodní výlet.</p></aside>
+ <aside class="favourites" id="oblibena">
+  <h3>Kam vás chceme vzít na koupání</h3>
+  <p>Až se u snídaně někdo zeptá, kam dneska k moři, máme v záloze šest oblíbených pláží. Pět najdete tady a šestou pod pevností Kastro.</p>
+  <div class="picks">
+   <p><strong>Lesem k moři</strong>Ráno se projdeme <a href="https://maps.app.goo.gl/9MuYWvEdv1ApkUPX9" target="_blank" rel="noopener">lesem Mandraki</a>. Cestou mezi borovicemi budeme vyhlížet první proužek moře. Na konci nás čeká pláž <a href="https://maps.app.goo.gl/VguDj71MuCsAyXcj7" target="_blank" rel="noopener">Elia</a>.</p>
+   <p><strong>Malá zátoka na západě</strong>Na <a href="https://maps.app.goo.gl/v7nSgpnfVDQQyf6w8" target="_blank" rel="noopener">Krifi Ammos</a> se hodí pevné boty. Kousek po strmé pěšině dolů a před námi je světlý písek a tyrkysová voda. Cestou zpátky nás čeká stejný kopec.</p>
+   <p><strong>Dvě sousedky na severu</strong><a href="https://maps.app.goo.gl/Pcr7yFVxEpUDU2ze6" target="_blank" rel="noopener">Kechria</a> a <a href="https://maps.app.goo.gl/h1zb91HtdZoegTpw5" target="_blank" rel="noopener">Ligaries</a> leží jen pár set metrů od sebe. Klidně se podíváme na obě a ručníky rozložíme tam, kde se nám bude víc líbit.</p>
+   <p><strong>Na malou, nebo na velkou?</strong>Aselinos má dvě pláže. Naší oblíbenou je ta menší, <a href="https://maps.app.goo.gl/c1ZxHE7Rc4Ymd11W7" target="_blank" rel="noopener">Mikros Aselinos</a>. Když fouká od severu, necháme ji na jiný den a zamíříme na jih.</p>
+  </div>
+ </aside>
+ <aside class="note-box"><h3>A co ještě?</h3><p>Vromolimnos pro vodní sporty, Banana Beach pro živější atmosféru a Tsougria pro malý lodní výlet.</p></aside>
 </section>
 <section class="town block" id="vylety">
  <div class="wrap"><h2>Když zrovna nejsme na pláži</h2><p class="lead">Skiathos není jen moře. Stačí zabočit do uličky, vyjet do kopců nebo se vydat pěšky za výhledem.</p>
  <div class="cards">
   <article class="place-card"><figure><div class="photo"><img src="https://www.discovergreece.com/sites/default/files/styles/sc_735x500/public/2021-01/plaka_district_in_skiathos_town.jpg" alt="Tradiční uličky čtvrti Plakes" loading="lazy"></div><figcaption class="credit">Foto: <a href="https://www.discovergreece.com/experiences/walking-tour-skiathos-town">Discover Greece</a></figcaption></figure><h3>Uličky Skiathosu</h3><p>Schody, bílé domy, barevné okenice a květiny. Projdeme se starou čtvrtí Plakes a podél přístavu se zastavíme na kávu.</p></article>
   <article class="place-card"><figure><div class="photo"><img src="https://www.discovergreece.com/sites/default/files/styles/sc_1920x1000/public/2021-10/view-of-skiathos-from-bourtzi.jpg" alt="Výhled na město z poloostrova Bourtzi" loading="lazy"></div><figcaption class="credit">Foto: <a href="https://www.discovergreece.com/experiences/walking-tour-skiathos-town">Discover Greece</a></figcaption></figure><h3>Bourtzi</h3><p>Malý poloostrov rozděluje starý a nový přístav. Mezi borovicemi najdeme stopy benátské pevnosti a krásný výhled na město.</p></article>
-  <article class="place-card"><figure><div class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Kastro_Skiathos.jpg/960px-Kastro_Skiathos.jpg" alt="Kastro na severním pobřeží" loading="lazy"></div><figcaption class="credit"><a href="https://commons.wikimedia.org/wiki/File:Kastro_Skiathos.jpg">Herbert wie / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure><h3>Kastro</h3><p>Ruiny bývalého opevněného města stojí nad dramatickým severním pobřežím. Procházku po nerovném terénu můžeme spojit s výhledy.</p></article>
+  <article class="place-card"><figure><div class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Kastro_Skiathos.jpg/960px-Kastro_Skiathos.jpg" alt="Kastro na severním pobřeží" loading="lazy"></div><figcaption class="credit"><a href="https://commons.wikimedia.org/wiki/File:Kastro_Skiathos.jpg">Herbert wie / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure><h3>Kastro shora i zdola</h3><p>Tady se nám líbilo nahoře i dole. Z <a href="https://maps.app.goo.gl/oun9V4BxZgDoqjnZ6" target="_blank" rel="noopener">pevnosti Kastro</a> se podíváme na moře a z <a href="https://maps.app.goo.gl/xB3mXREkxQCQbv1fA" target="_blank" rel="noopener">pláže pod ní</a> zase nahoru na skálu, kde kdysi stálo celé město. K plavkám si přibalte i boty na kamenité cesty.</p></article>
   <article class="place-card"><figure><div class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Kloster_Evangelistria_Skiathos.JPG/500px-Kloster_Evangelistria_Skiathos.JPG" alt="Klášter Evangelistria v kopcích" loading="lazy"></div><figcaption class="credit"><a href="https://commons.wikimedia.org/wiki/File:Kloster_Evangelistria_Skiathos.JPG">Herbert wie / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure><h3>Evangelistria</h3><p>Historický klášter v zeleném vnitrozemí. Klidné nádvoří, tradice a příběh řecké nezávislosti. Na návštěvu si vezmeme vhodné oblečení.</p></article>
  </div>
  <div class="dishes"><div class="dish"><b>Agios Nikolaos</b><span>Kostel s hodinovou věží a panoramatickým pohledem na přístav. Ideální na večerní fotografii.</span></div><div class="dish"><b>Dům Papadiamantise</b><span>Muzeum slavného řeckého spisovatele v centru města.</span></div><div class="dish"><b>Procházka piniovým lesem</b><span>Vnitrozemí nabízí pěší cesty, stín a výhledy na ostrov.</span></div><div class="dish"><b>Letadla nad mořem</b><span>Pozorování přistávajících letadel z povoleného bezpečného místa poblíž letiště; zůstaneme mimo nebezpečnou zónu za motory.</span></div></div>
@@ -277,6 +296,15 @@ img{display:block;width:100%;height:auto;object-fit:cover}
   <article><figure><div class="photo"><img src="https://www.discovergreece.com/sites/default/files/inline-images/AON_00032_20150422__DSC6714_4000.JPG" alt="Řecké souvlaki" loading="lazy"></div><figcaption class="credit">Foto: <a href="https://www.discovergreece.com/travel-ideas/best-of/top-9-greek-dishes-you-can-find-athens">Discover Greece</a></figcaption></figure><h3>Večer v taverně</h3><p>Grilované maso, pita, sýry, předkrmy, ryby pro milovníky moře a salát s olivovým olejem.</p></article>
  </div>
  <div class="dishes"><div class="dish"><b>Strifti</b><span>Spirálový sýrový koláč z křehkého filo těsta, typický pro Sporady.</span></div><div class="dish"><b>Souvlaki a gyros</b><span>Grilované špízy nebo maso z rožně, s pitou či bramborami.</span></div><div class="dish"><b>Meze</b><span>Malé předkrmy na sdílení: tzatziki, olivy, grilovaný sýr, fava.</span></div><div class="dish"><b>Chamalia</b><span>Místní slavnostní sladkosti s ořechy a medem.</span></div><div class="dish"><b>Na kávu</b><span>Frappé, freddo espresso nebo freddo cappuccino.</span></div><div class="dish"><b>Na zdraví</b><span>Řecké víno, ouzo nebo lokální ovocné likéry.</span></div></div>
+ <aside class="favourites">
+  <h3>Kam se vrátíme na jídlo</h3>
+  <p>Čtyři místa, která se nám osvědčila. Jen tentokrát budeme potřebovat stůl pro dvanáct!</p>
+  <div class="picks">
+   <p><strong>Večer ve městě</strong>V uličkách starého města bychom vás vzali do <a href="https://maps.app.goo.gl/7h3BhwWB4hShESib9" target="_blank" rel="noopener">To Palouki</a>. Na společnou večeři si necháme celý večer. Po ní se můžeme projít k přístavu.</p>
+   <p><strong>Na konci ulice Papadiamanti</strong>Kdo má chuť na rybu, může zamířit do <a href="https://maps.app.goo.gl/kP6NYMj5TvQEsSMz7" target="_blank" rel="noopener">taverny To Kalo Pigadi</a>. Jen pár kroků odtud máme další oblíbenou zastávku, <a href="https://maps.app.goo.gl/TJzzLF3JXsRnTiX39" target="_blank" rel="noopener">Pikantiko Skiathos</a>.</p>
+   <p><strong>Ještě v plavkách</strong>Až nám po koupání v Koukounaries vyhládne, do města se vracet nemusíme. V <a href="https://maps.app.goo.gl/BD28xU5zTQYApvJf6" target="_blank" rel="noopener">SouVLake</a> si dáme gyros nebo souvlaki. A dědovi rovnou objednáme bez rajčat.</p>
+  </div>
+ </aside>
  <aside class="grandpa"><h2>Dědova gastronomická edice</h2><p class="lead">Řecko bez ryb a rajčat? Žádný problém.</p>
   <div class="dishes"><div class="dish"><b>Kuřecí či vepřové souvlaki</b><span>Grilované maso, hranolky nebo pita. Bez rajčat a výrazných omáček.</span></div><div class="dish"><b>Paidakia</b><span>Grilované jehněčí kotletky, citron a brambory.</span></div><div class="dish"><b>Kuře na citronu</b><span>S pečenými bramborami, případně jemnou zeleninou na boku.</span></div><div class="dish"><b>Tiropita</b><span>Křupavý sýrový koláč, ideální i na svačinu.</span></div><div class="dish"><b>Keftedes</b><span>Masové kuličky; požádáme o variantu bez rajčatové omáčky.</span></div><div class="dish"><b>Grilovaný sýr</b><span>Saganaki s citronem, pita a brambory.</span></div></div>
   <div class="phrase"><strong lang="el">Χωρίς ντομάτα και χωρίς ψάρι, παρακαλώ.</strong><small>Bez rajčat a bez ryb, prosím.</small></div>
@@ -293,8 +321,8 @@ img{display:block;width:100%;height:auto;object-fit:cover}
  </div>
 </section>
 <section class="wrap block" id="mapa">
- <h2>Naše mapa dobrodružství</h2><p class="lead">Vyberte, co vás láká. Na mapě najdete místa z průvodce a odkazy, které se budou hodit při výletech.</p>
- <div class="filters" aria-label="Filtrovat místa"><button type="button" data-filter="all" aria-pressed="true">Všechno</button><button type="button" data-filter="beach" aria-pressed="false">Pláže</button><button type="button" data-filter="sight" aria-pressed="false">Památky a výhledy</button><button type="button" data-filter="trip" aria-pressed="false">Lodní výlety</button></div>
+ <h2>Naše mapa dobrodružství</h2><p class="lead">Srdíčkem jsme označili 12 míst, kam se rádi vrátíme. Klepněte na bod v mapě nebo na název v seznamu pod ní a otevřete si navigaci.</p>
+ <div class="filters" aria-label="Filtrovat místa"><button type="button" data-filter="all" aria-pressed="true">Všechno</button><button type="button" data-filter="fav" aria-pressed="false">♥ Naše oblíbená</button><button type="button" data-filter="food" aria-pressed="false">Jídlo</button><button type="button" data-filter="beach" aria-pressed="false">Pláže</button><button type="button" data-filter="sight" aria-pressed="false">Výlety po ostrově</button><button type="button" data-filter="trip" aria-pressed="false">Lodní výlety</button></div>
  <div class="map explore-map" id="explore-map" aria-label="Interaktivní mapa míst"><div class="map-fallback">Mapa se načítá. Místa lze otevřít také v seznamu níže.</div></div>
  <div class="pin-list" id="pin-list"></div>
  <p class="map-note">Poloha ubytování zatím není známá. Do mapy ji přidáme po výběru apartmánu.</p>
@@ -340,14 +368,25 @@ const places=[
  {name:'Agia Eleni',cat:'beach',pos:[39.153,23.392],img:'eleni',desc:'Západní pobřeží a západ slunce.'},
  {name:'Megali Ammos',cat:'beach',pos:[39.160,23.482],img:'ammos',desc:'Blízko města, snadné koupání.'},
  {name:'Bourtzi',cat:'sight',pos:[39.1617,23.4910],img:'town',desc:'Poloostrov a výhled na přístav.'},
- {name:'Kastro',cat:'sight',pos:[39.213,23.458],img:'kastro',desc:'Ruiny opevněného středověkého města.'},
+ {"name":"Kastro","cat":"sight","pos":[39.2102881,23.460598],"desc":"Ruiny opevněného města nad pláží Kastro.","img":"kastro","url":"https://maps.app.goo.gl/oun9V4BxZgDoqjnZ6"},
  {name:'Evangelistria',cat:'sight',pos:[39.1904,23.4811],img:'monastery',desc:'Klášter a příběh řecké vlajky.'},
  {name:'Agios Nikolaos',cat:'sight',pos:[39.164,23.490],desc:'Panoramatický výhled na město.'},
  {name:'Skopelos – Glossa',cat:'trip',pos:[39.174,23.607],img:'skopelos',desc:'Příjezd trajektem do přístavu Loutraki.',query:'Loutraki port Glossa Skopelos Greece'},
- {name:'Agios Ioannis – Skopelos',cat:'trip',pos:[39.17481,23.65152],img:'agios',desc:'Kaplička z filmu Mamma Mia!'}
+ {name:'Agios Ioannis – Skopelos',cat:'trip',pos:[39.17481,23.65152],img:'agios',desc:'Kaplička z filmu Mamma Mia!'},
+ {"name":"To Palouki","cat":"food","pos":[39.1623767,23.488216],"desc":"Na společnou večeři v uličkách starého města.","url":"https://maps.app.goo.gl/7h3BhwWB4hShESib9"},
+ {"name":"Pikantiko Skiathos","cat":"food","pos":[39.1646792,23.4864648],"desc":"Zastávka ve městě kousek od taverny To Kalo Pigadi.","url":"https://maps.app.goo.gl/TJzzLF3JXsRnTiX39"},
+ {"name":"Taverna To Kalo Pigadi","cat":"food","pos":[39.1648239,23.4863274],"desc":"Taverna na konci ulice Papadiamanti. Tip pro milovníky ryb.","url":"https://maps.app.goo.gl/kP6NYMj5TvQEsSMz7"},
+ {"name":"SouVLake","cat":"food","pos":[39.1499994,23.3966957],"desc":"Po koupání v Koukounaries na souvlaki nebo gyros.","url":"https://maps.app.goo.gl/BD28xU5zTQYApvJf6"},
+ {"name":"Kastro Beach","cat":"beach","pos":[39.2076427,23.4628588],"desc":"Koupání pod skalou s bývalým opevněným městem.","url":"https://maps.app.goo.gl/xB3mXREkxQCQbv1fA"},
+ {"name":"Kechria","cat":"beach","pos":[39.1838748,23.4447401],"desc":"Severní pobřeží kousek od pláže Ligaries.","url":"https://maps.app.goo.gl/Pcr7yFVxEpUDU2ze6"},
+ {"name":"Elia","cat":"beach","pos":[39.1675945,23.4026088],"desc":"Z borovicového lesa Mandraki až k moři.","url":"https://maps.app.goo.gl/VguDj71MuCsAyXcj7"},
+ {"name":"Krifi Ammos","cat":"beach","pos":[39.1582786,23.38899],"desc":"Malá zátoka na západě. Dolů vede strmá pěšina.","url":"https://maps.app.goo.gl/v7nSgpnfVDQQyf6w8"},
+ {"name":"Les Mandraki","cat":"sight","pos":[39.1619782,23.4005416],"desc":"Stezky mezi borovicemi směrem k severnímu pobřeží.","url":"https://maps.app.goo.gl/9MuYWvEdv1ApkUPX9"},
+ {"name":"Mikros Aselinos","cat":"beach","pos":[39.1760896,23.4324792],"desc":"Menší ze dvou pláží Aselinos na severu ostrova.","url":"https://maps.app.goo.gl/c1ZxHE7Rc4Ymd11W7"},
+ {"name":"Ligaries","cat":"beach","pos":[39.1811077,23.4434358],"desc":"Zátoka na severu ostrova hned vedle Kechrie.","url":"https://maps.app.goo.gl/h1zb91HtdZoegTpw5"}
 ];
-const mapQuery=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.query||p.name+' '+(p.cat==='trip'?'Greece':'Skiathos Greece'));
-const categories={beach:'Pláž',sight:'Místo',trip:'Výlet'};
+const mapQuery=p=>p.url||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.query||p.name+' '+(p.cat==='trip'?'Greece':'Skiathos Greece'));
+const categories={food:'Jídlo',beach:'Pláž',sight:'Místo',trip:'Výlet'};
 function icon(cat,label){return L.divIcon({className:'map-pin '+cat,html:'<span>'+label+'</span>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-15]})}
 function mapBase(id,options,satellite=false){
  const el=document.getElementById(id);el.replaceChildren();const m=L.map(el,options);
@@ -410,15 +449,15 @@ function changeScene(i,scroll=false,replay=false){
  if(i===4){linePath([airport,town],'#dd6b49');L.marker(town,{icon:icon('sight','⌂')}).bindTooltip('Město Skiathos',{permanent:true,direction:'top'}).addTo(journeyGroup);animateMarker(airport,town,'🚗',2400)}
  if(i===5){places.filter(p=>p.cat==='beach').forEach(p=>L.marker(p.pos,{icon:icon('beach','●')}).addTo(journeyGroup));linePath([town,kouk],'#dd6b49');L.marker(town,{icon:icon('sight','⌂')}).addTo(journeyGroup)}
 }
-function openPlace(p){if(explore){const m=markers.get(p.name);if(m){explore.setView(p.pos,14,{animate:!reduced});m.openPopup();return}}window.open(mapQuery(p),'_blank','noopener')}
+function openPlace(p){if(explore){const m=markers.get(p.name);if(m){explore.getContainer().scrollIntoView({block:'center',behavior:reduced?'instant':'smooth'});explore.setView(p.pos,p.cat==='food'?18:15,{animate:false});m.openPopup();return}}window.open(mapQuery(p),'_blank','noopener')}
 function showPlaces(filter){
  activeFilter=filter;document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
  let list=document.getElementById('pin-list');list.replaceChildren();if(layer)layer.clearLayers();markers.clear();
- const selected=places.filter(p=>filter==='all'||p.cat===filter);
+ const selected=places.filter(p=>filter==='all'||p.cat===filter||(filter==='fav'&&p.url));
  for(const p of selected){
-  const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+p.name+'</span><span>'+categories[p.cat]+' ↗</span>';b.addEventListener('click',()=>openPlace(p));list.append(b);
+  const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+(p.url?'♥ ':'')+p.name+'</span><span>'+categories[p.cat]+' ↗</span>';b.addEventListener('click',()=>openPlace(p));list.append(b);
   if(layer){
-   const marker=L.marker(p.pos,{icon:icon(p.cat,p.cat==='beach'?'●':p.cat==='trip'?'≈':'★')});
+   const marker=L.marker(p.pos,{icon:icon(p.cat,p.url?'♥':p.cat==='beach'?'●':p.cat==='trip'?'≈':'★')});
    const photo=p.img?'<img src="'+photos[p.img]+'" alt="'+p.name+'" loading="lazy">':'';
    marker.bindPopup(photo+'<strong>'+p.name+'</strong><p>'+p.desc+'</p><a target="_blank" rel="noopener" href="'+mapQuery(p)+'">Otevřít navigaci ↗</a>');
    marker.addTo(layer);markers.set(p.name,marker);
